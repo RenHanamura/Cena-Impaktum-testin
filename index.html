@@ -3,60 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1A1713">
 <title>Cena de fin de año</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-:root{--bg:#12332b;--panel:#1a4136;--line:#2f5f51;--ink:#f3eedc;--mute:#a9c1b4;--gold:#e3b23c;--bad:#ff8f7a}
+/* Sistema NORTE · Interfaz: fondo carbón, texto marfil, acción dorada. Dorado = luz, no superficie. */
+:root{color-scheme:dark;--norte-carbon:#1A1713;--norte-graphite:#252321;--norte-ivory:#D8D1C3;--norte-bone:#F5F1EA;--norte-gold:#D6A461;--norte-bronze:#C6893F;--norte-deep:#101820;
+--bg:var(--norte-carbon);--panel:var(--norte-graphite);--ink:var(--norte-ivory);--mute:#9A9488;--line:rgba(216,209,195,.14);--gold:var(--norte-gold)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
-.wrap{max-width:960px;margin:auto;padding:20px}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-nav button{background:none;border:1px solid var(--line);color:var(--mute);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit}
-nav button.on{background:var(--gold);color:#12332b;border-color:var(--gold);font-weight:600}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-input,select,.b{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:#0f2a23;color:var(--ink)}
-.b{background:var(--gold);color:#12332b;font-weight:600;cursor:pointer;border-color:var(--gold)}
-.b.alt{background:none;color:var(--ink);border-color:var(--line)}
-.b.on{outline:2px solid var(--ink)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;margin:0}
+h1{font-size:32px}h2{font-size:28px}h3{font-size:18px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:.88em}
+.logo{display:block;height:34px;width:auto}
+.wrap{max-width:960px;margin:auto;padding:28px 20px}
+.wrap>.logo{margin-bottom:22px}
+.eyebrow{border-left:2px solid var(--gold);padding-left:10px;font:600 12px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin:18px 0;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:10px 14px;cursor:pointer;font:500 14px Inter,sans-serif}
+nav button.on{color:var(--ink);border-bottom-color:var(--gold)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+input,select{font:400 15px Inter,sans-serif;padding:9px 11px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.b{font:500 15px Inter,sans-serif;padding:9px 14px;border-radius:6px;border:1px solid var(--gold);background:var(--gold);color:var(--norte-carbon);cursor:pointer;text-decoration:none;display:inline-block}
+.b:hover{background:var(--norte-bronze);border-color:var(--norte-bronze)}
+.b.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.b.alt:hover{border-color:var(--mute)}
+.b.on{outline:2px solid var(--ink);outline-offset:2px}
+.b:disabled{opacity:.4;cursor:not-allowed}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
 table{width:100%;border-collapse:collapse}
-td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 11px Inter,sans-serif;letter-spacing:.04em;color:var(--mute)}
 .mute{color:var(--mute)}
-.win{color:var(--gold);font-family:Fraunces,serif;font-size:1.3rem}
-.qr{background:#f3eedc;padding:10px;border-radius:8px;display:inline-block}
+.win{font-weight:600;font-size:1.1rem}
 .gold{color:var(--gold)}
+.qr{background:var(--norte-bone);padding:10px;border-radius:8px;display:inline-block}
 .thumb{width:44px;height:44px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px}
-.pimg{width:100%;max-height:50vh;object-fit:contain;border-radius:12px;margin:12px 0}
-.wheelbox{position:relative;width:min(62vh,80vw)}
+.pimg{width:100%;max-height:50vh;object-fit:contain;border-radius:8px;margin:12px 0}
+.gimg{max-height:42vh;max-width:80vw;object-fit:contain;border-radius:10px}
+.wheelbox{position:relative;width:min(50vh,80vw)}
 .wheelbox canvas{width:100%;height:auto;border-radius:50%;display:block}
-.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:46px solid var(--ink);z-index:2;filter:drop-shadow(0 2px 4px #0008)}
-.gimg{max-height:42vh;max-width:80vw;object-fit:contain;border-radius:16px}
-/* pantalla grande */
-.scr{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vw;gap:2vw}
-.scr h1{font-size:clamp(2.4rem,7vw,6rem);font-weight:800;letter-spacing:-.02em}
-.scr .big{font-family:Fraunces,serif;font-size:clamp(1.8rem,5vw,4rem);line-height:1.15}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:1.5vw;width:100%;max-width:1200px}
-.opt{position:relative;overflow:hidden;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:1.4vw 2vw;font-size:clamp(1.1rem,2.6vw,2.2rem);text-align:left}
-.opt.ok{border-color:var(--gold);background:#2c5a3c}
-.opt i{position:absolute;left:0;top:0;bottom:0;background:rgba(227,178,60,.22)}
+.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:42px solid var(--gold);z-index:2}
+/* pantalla grande: titulares Roboto Condensed, alineación izquierda, línea vertical como guía */
+.scr{min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:10vh 6vw 6vh 8vw;gap:2.2vw;position:relative}
+.scr::before{content:"";position:absolute;left:4vw;top:12vh;bottom:12vh;width:2px;background:linear-gradient(transparent,var(--gold) 30%,var(--gold) 70%,transparent);opacity:.75}
+.scr>.logo{position:absolute;top:4vh;left:8vw;height:clamp(26px,4.2vh,46px)}
+.scr h1{font-family:"Roboto Condensed",Inter,sans-serif;font-weight:400;font-size:clamp(2.6rem,7vw,6rem);line-height:1.05}
+.scr .big{font-family:"Roboto Condensed",Inter,sans-serif;font-weight:400;font-size:clamp(1.8rem,4.4vw,3.6rem);line-height:1.15}
+.scr .eyebrow{font-size:clamp(12px,1.3vw,18px)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw;width:100%;max-width:1200px}
+.opt{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.3vw 1.8vw;font-size:clamp(1.05rem,2.3vw,2rem);text-align:left;color:var(--ink)}
+.opt.ok{border-color:var(--gold);background:#2d2a26}
+.opt i{position:absolute;left:0;top:0;bottom:0;background:rgba(214,164,97,.16)}
 .opt span{position:relative}
 .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8vw;width:100%;max-width:1400px;text-align:left}
-.bw{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.5vw 1vw;font-size:clamp(1rem,1.7vw,1.5rem)}
-.bw small{display:block;color:var(--mute);font-size:.7em}
+.bw{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.6vw 1vw;font-size:clamp(1rem,1.6vw,1.45rem);font-weight:500}
+.bw.hit{border-color:var(--gold)}
+.bw small{display:block;color:var(--mute);font-size:.68em;font-weight:400}
 /* celular */
-.ph{max-width:480px;margin:auto;padding:20px;min-height:100vh}
-.ph .opt{width:100%;display:block;margin:10px 0;cursor:pointer;color:var(--ink);font:inherit;font-size:1.15rem}
-.ph .opt.sel{border-color:var(--gold);background:#2c5a3c}
+.ph{max-width:480px;margin:auto;padding:24px 20px;min-height:100vh}
+.ph>.logo{margin-bottom:24px}
+.ph .opt{width:100%;display:block;margin:10px 0;cursor:pointer;font:500 16px Inter,sans-serif;padding:14px 16px}
+.ph .opt.sel{border-color:var(--gold);background:#2d2a26}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.nums .opt{margin:0;text-align:center;padding:14px 0}
+.nums .opt{margin:0;text-align:center;padding:14px 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500}
 .nums .opt:disabled{opacity:.25}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#12332b;padding:10px 18px;border-radius:8px;display:none;z-index:9}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--norte-carbon);padding:10px 18px;border-radius:8px;display:none;z-index:9;font-weight:500}
 </style>
 </head>
 <body>
@@ -67,6 +85,7 @@ const SUPABASE_URL = "https://jwsadjiqcbnledvtpklz.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp3c2FkamlxY2JubGVkdnRwa2x6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MDU5ODUsImV4cCI6MjExMjI4MTk4NX0.Mjp23RIK1UJ81xtNhop08xzEd2NOHCAublkLWKRWx3s";
 const ADMIN_PIN = "1234";       // cámbialo
 const PUBLIC_URL = "";          // URL pública donde alojes este archivo (vacío = la actual)
+const LOGO_URL = "assets/impaktum_logo_wh.svg";            // URL de un logo (vacío = texto NORTE)
 // =======================================
 // Vistas: ?v=admin (organizador) · ?v=screen (pantalla grande) · ?v=board (ganadores)
 //         ?v=play&d=ID (celulares, dinámica) · ?v=play&c=ID (celulares, categoría de premios)
@@ -78,6 +97,7 @@ const link = (v, d, c) => `${BASE}?v=${v}${d ? "&d=" + d : ""}${c ? "&c=" + c : 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const norm = v => String(v || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const logo = () => LOGO_URL ? `<img class="logo" src="${LOGO_URL}" alt="NORTE">` : "";
 const S = { people: [], dyn: [], qs: [], ans: [], win: [], ent: [], gs: {}, prizes: [], cats: [] };
 const dyn = id => S.dyn.find(d => d.id === id), who = id => S.people.find(p => p.id === id)?.name ?? "—";
 const winnersOf = id => S.win.filter(w => w.dynamic_id === id).sort((a, b) => (a.rank || 0) - (b.rank || 0));
@@ -86,7 +106,7 @@ const hasQs = d => d.type === "quiz" || d.type === "flash";
 const wheelPool = () => { const won = new Set(S.win.map(w => w.participant_id)); return S.people.filter(p => !won.has(p.id)); };
 const toast = t => { const m = $("msg"); m.textContent = t; m.style.display = "block"; setTimeout(() => m.style.display = "none", 2500); };
 async function q(p) { const r = await p; if (r.error) { toast(r.error.message); throw r.error; } return r.data; }
-const qr = (el, text, size) => { el.innerHTML = ""; new QRCode(el, { text, width: size, height: size, colorDark: "#12332b", colorLight: "#f3eedc" }); };
+const qr = (el, text, size) => { el.innerHTML = ""; new QRCode(el, { text, width: size, height: size, colorDark: "#1A1713", colorLight: "#F5F1EA" }); };
 
 // ---------- Datos + tiempo real ----------
 let last = "", dirty = false, prevPhase;
@@ -181,16 +201,16 @@ function wheelPanel(d, ws) {
   let picker = "";
   if (g.phase === "grand") {
     const got = mine(g.grand_winner), opts = (g.grand_options || []).map(id => S.prizes.find(p => p.id === id)).filter(Boolean);
-    picker = `<div class="card"><h3>🎯 ${esc(who(g.grand_winner))} está escogiendo su premio</h3>${got ? `<div class="win">Ganó: ${esc(got.name)}</div>` : `<div class="mute">Que elija uno de estos códigos:</div><div class="row">${opts.map(p => `<button class="b" style="font-size:1.8rem;padding:16px 26px" onclick="grandPick('${p.id}')">#${esc(p.code)}</button>`).join("")}</div>`}
+    picker = `<div class="card"><h3>${esc(who(g.grand_winner))} está escogiendo su premio</h3>${got ? `<div class="win">Ganó: ${esc(got.name)}</div>` : `<div class="mute">Que elija uno de estos códigos:</div><div class="row">${opts.map(p => `<button class="b mono" style="font-size:1.8rem;padding:16px 26px" onclick="grandPick('${p.id}')"><span class="mono">#${esc(p.code)}</span></button>`).join("")}</div>`}
     <div class="row"><button class="b alt" onclick="setGS({phase:'wheel'})">Volver a la ruleta</button></div></div>`;
   }
-  return picker + `<div class="card"><h3>🎡 Ruleta</h3>
+  return picker + `<div class="card"><h3>Ruleta</h3>
   <div class="mute">Sin QR: participan todos los registrados que aún no han ganado, ponderados por su multiplicador.</div>
   ${last ? `<div class="win">Último: ${esc(who(last.participant_id))}</div>` : `<div class="mute">Todavía no hay giros en esta tanda.</div>`}
   <div class="row"><button class="b alt" onclick="wheelSpin('${d.id}',true)" ${last ? "" : "disabled"}>Volver a girar</button><button class="b" onclick="wheelSpin('${d.id}')" ${full || !pool.length ? "disabled" : ""}>Girar y continuar</button><button class="b alt" onclick="wheelEnd('${d.id}')">Terminar</button></div>
   <div class="mute"><b>Girar y continuar:</b> sale un participante, pasa a Ganadores y sale de la ruleta. <b>Volver a girar:</b> anula al último (regresa a la ruleta) y gira otra vez. <b>Terminar:</b> cierra la tanda; al lanzarla de nuevo siguen fuera los que ya ganaron.${full ? " Ya se completaron los ganadores: sube la cantidad en Dinámicas para seguir." : ""}</div></div>
   <div class="card"><h3>Orden de salida (${ws.length})</h3><div class="mute">${free} premios mayores disponibles. Pulsa “Elegir premio” cuando el ganador pase al frente.</div>
-  <table>${ws.map((w, i) => { const pz = mine(w.participant_id); return `<tr><td class="gold">${i + 1}</td><td>${esc(who(w.participant_id))}</td><td>${pz ? `🎁 ${esc(pz.name)}` : `<button class="b alt" onclick="grandCall('${w.participant_id}')">Elegir premio</button>`}</td></tr>`; }).join("") || `<tr><td class="mute">Aún sin ganadores.</td></tr>`}</table></div>`;
+  <table>${ws.map((w, i) => { const pz = mine(w.participant_id); return `<tr><td class="gold">${i + 1}</td><td>${esc(who(w.participant_id))}</td><td>${pz ? `${esc(pz.name)}` : `<button class="b alt" onclick="grandCall('${w.participant_id}')">Elegir premio</button>`}</td></tr>`; }).join("") || `<tr><td class="mute">Aún sin ganadores.</td></tr>`}</table></div>`;
 }
 async function grandCall(pid) {
   const free = S.prizes.filter(p => p.is_grand && !p.claimed_by).map(p => p.id);
@@ -232,7 +252,7 @@ let tab = "live", quizId, editQ = null, pq = "";
 const TABS = [["live", "En vivo"], ["dyn", "Dinámicas"], ["qs", "Preguntas"], ["people", "Participantes"], ["winners", "Ganadores"], ["prizes", "Premios"]];
 function admin() {
   quizId ??= S.dyn.find(hasQs)?.id;
-  $("app").innerHTML = `<div class="wrap"><h2>Panel del organizador</h2>
+  $("app").innerHTML = `<div class="wrap">${logo()}<h2>Panel del organizador</h2>
   <div class="row"><a class="b" href="${link("screen")}" target="_blank">Abrir pantalla grande</a><span class="mute">Proyecta esa pestaña. Los celulares entran escaneando el QR.</span></div>
   <nav>${TABS.map(([k, l]) => `<button class="${k === tab ? "on" : ""}" onclick="tab='${k}';draw()">${l}</button>`).join("")}</nav><div id="pane"></div></div>`;
   ({ live: aLive, dyn: aDyn, qs: aQs, people: aPeople, winners: aWinners, prizes: aPrizes })[tab]();
@@ -247,15 +267,15 @@ function aLive() {
     const ql = S.qs.filter(x => x.dynamic_id === d.id);
     body = `<div class="card"><h3>Preguntas</h3>${ql.map((x, i) => `<div class="row"><button class="b ${g.question_id === x.id && g.phase === "question" ? "on" : "alt"}" onclick="setGS({question_id:'${x.id}',phase:'question'})">Lanzar</button> ${i + 1}. ${esc(x.text)} <span class="mute">${S.ans.filter(a => a.question_id === x.id).length} resp.</span></div>`).join("") || `<span class="mute">Sin preguntas.</span>`}
     <div class="row"><button class="b" onclick="setGS({phase:'reveal'})">Mostrar respuesta</button><button class="b" onclick="${d.type === "flash" ? "flashWinners" : "quizWinner"}('${d.id}')">Declarar ganador</button></div></div>
-    <div class="card"><h3>${d.type === "flash" ? "⚡ Más rápidos" : "Puntajes"}</h3><table>${(d.type === "flash" ? fastest(d.id, g.question_id || ql[0]?.id).map(a => `<tr><td>${esc(who(a.participant_id))}</td><td>${(a.client_ms / 1000).toFixed(2)} s</td></tr>`) : scores(d.id).map(r => `<tr><td>${esc(who(r.id))}</td><td>${r.pts} pt</td></tr>`)).join("") || "<tr><td class='mute'>Sin respuestas</td></tr>"}</table></div>`;
+    <div class="card"><h3>${d.type === "flash" ? "Más rápidos" : "Puntajes"}</h3><table>${(d.type === "flash" ? fastest(d.id, g.question_id || ql[0]?.id).map(a => `<tr><td>${esc(who(a.participant_id))}</td><td><span class="mono">${(a.client_ms / 1000).toFixed(2)} s</span></td></tr>`) : scores(d.id).map(r => `<tr><td>${esc(who(r.id))}</td><td>${r.pts} pt</td></tr>`)).join("") || "<tr><td class='mute'>Sin respuestas</td></tr>"}</table></div>`;
   } else if (d.type === "wheel") {
     body = wheelPanel(d, ws);
   } else {
     const tot = joined.reduce((a, e) => a + Number(S.people.find(p => p.id === e.participant_id)?.multiplier || 1), 0);
     body = `<div class="card"><div class="row"><button class="b" onclick="raffle('${d.id}')" ${ws.length ? "disabled" : ""}>Sortear</button></div>
-    <table>${joined.map(e => { const p = S.people.find(p => p.id === e.participant_id); return p ? `<tr><td>${esc(p.name)}</td><td>x${p.multiplier}</td><td class="mute">${(p.multiplier / tot * 100).toFixed(1)}%</td></tr>` : ""; }).join("")}</table></div>`;
+    <table>${joined.map(e => { const p = S.people.find(p => p.id === e.participant_id); return p ? `<tr><td>${esc(p.name)}</td><td class="mono">x${p.multiplier}</td><td class="mute mono">${(p.multiplier / tot * 100).toFixed(1)}%</td></tr>` : ""; }).join("")}</table></div>`;
   }
-  $("pane").innerHTML = `<div class="card"><h3>${esc(d.name)}</h3><div class="mute">${d.type === "wheel" ? `${wheelPool().length} en la ruleta · ${ws.length}/${d.winner_count} ganadores` : `Fase: ${g.phase} · ${joined.length} se han unido`}</div>${ws.length ? `<div class="win">🏆 ${ws.length} ganadores</div>` : ""}
+  $("pane").innerHTML = `<div class="card"><h3>${esc(d.name)}</h3><div class="mute">${d.type === "wheel" ? `${wheelPool().length} en la ruleta · ${ws.length}/${d.winner_count} ganadores` : `Fase: ${g.phase} · ${joined.length} se han unido`}</div>${ws.length ? `<div class="win">${ws.length} ganadores</div>` : ""}
   <div class="row">${d.type === "wheel" ? "" : `<button class="b alt" onclick="setGS({phase:'lobby'})">Volver al QR</button>`}<button class="b alt" onclick="setGS({phase:'idle',dynamic_id:null,question_id:null})">Cerrar dinámica</button></div></div>${body}`;
 }
 
@@ -263,12 +283,12 @@ function aLive() {
 function aDyn() {
   $("pane").innerHTML = `<div class="grid">${S.dyn.map(d => { const ws = winnersOf(d.id); return `<div class="card"><h3>${d.position}. ${esc(d.name)}</h3>
     <div class="row"><input value="${esc(d.name)}" onchange="upd('${d.id}',{name:this.value})">
-    <select onchange="upd('${d.id}',{type:this.value})"><option value="quiz" ${d.type === "quiz" ? "selected" : ""}>Cuestionario</option><option value="flash" ${d.type === "flash" ? "selected" : ""}>⚡ Pregunta flash</option><option value="raffle" ${d.type === "raffle" ? "selected" : ""}>Sorteo</option><option value="wheel" ${d.type === "wheel" ? "selected" : ""}>🎡 Ruleta</option></select>
+    <select onchange="upd('${d.id}',{type:this.value})"><option value="quiz" ${d.type === "quiz" ? "selected" : ""}>Cuestionario</option><option value="flash" ${d.type === "flash" ? "selected" : ""}>Pregunta flash</option><option value="raffle" ${d.type === "raffle" ? "selected" : ""}>Sorteo</option><option value="wheel" ${d.type === "wheel" ? "selected" : ""}>Ruleta</option></select>
     <input type="number" min="1" value="${d.winner_count}" style="width:80px" title="Ganadores" onchange="upd('${d.id}',{winner_count:+this.value})"></div>
     <div class="mute">${ws.length} de ${d.winner_count} ganadores</div>
-    ${d.type === "wheel" ? `<div class="mute">🎡 Sin QR: usa a todos los participantes registrados.</div>` : `<div class="qr" id="qr-${d.id}"></div><div class="mute" style="word-break:break-all;font-size:.75rem">${link("play", d.id)}</div>`}
+    ${d.type === "wheel" ? `<div class="mute">Sin QR: usa a todos los participantes registrados.</div>` : `<div class="qr" id="qr-${d.id}"></div><div class="mute mono" style="word-break:break-all;font-size:.72rem">${link("play", d.id)}</div>`}
     <div class="row"><button class="b" onclick="launch('${d.id}')">Lanzar</button>${ws.length ? `<button class="b alt" onclick="resetW('${d.id}')">Reiniciar</button>` : ""}</div>
-    ${ws.length ? `<div class="win">🏆 ${ws.length} ganadores</div>` : ""}</div>`; }).join("")}</div>`;
+    ${ws.length ? `<div class="win">${ws.length} ganadores</div>` : ""}</div>`; }).join("")}</div>`;
   S.dyn.filter(d => d.type !== "wheel").forEach(d => qr($("qr-" + d.id), link("play", d.id), 140));
 }
 const upd = (id, patch) => q(sb.from("dynamics").update(patch).eq("id", id)).then(load);
@@ -351,7 +371,7 @@ function aPrizes() {
   <div class="grid">${S.cats.map(c => { const ps = S.prizes.filter(p => p.category_id === c.id && !p.is_grand); return `<div class="card"><h3>${esc(c.name)}</h3><div class="mute">${ps.filter(p => !p.claimed_by).length} libres de ${ps.length}</div><div class="qr" id="pq-${c.id}"></div>
     <div class="row"><button class="b ${live && S.gs.category_id === c.id ? "on" : ""}" onclick="setGS({phase:'prizes',category_id:'${c.id}',dynamic_id:null,question_id:null})">Lanzar</button><button class="b alt" onclick="delCat('${c.id}')">Quitar</button></div></div>`; }).join("") || `<div class="card mute">Carga un archivo para crear las categorías.</div>`}</div>
   <div class="card" style="overflow-x:auto"><table><tr><th>Categoría</th><th>Código</th><th>Premio</th><th>Mayor</th><th>Descripción</th><th>Imagen</th><th>Elegido por</th></tr>
-  ${S.cats.flatMap(c => S.prizes.filter(p => p.category_id === c.id).sort(byCode).map(p => `<tr><td>${esc(c.name)}</td><td>${esc(p.code)}</td><td>${esc(p.name)}</td><td><input type="checkbox" ${p.is_grand ? "checked" : ""} onchange="updPrize('${p.id}',{is_grand:this.checked})"></td><td><input value="${esc(p.description || "")}" placeholder="Descripción" onchange="updPrize('${p.id}',{description:this.value})"></td><td>${imgCell(p)}</td><td>${p.claimed_by ? esc(who(p.claimed_by)) : "<span class='mute'>—</span>"}</td></tr>`)).join("")}</table></div>`;
+  ${S.cats.flatMap(c => S.prizes.filter(p => p.category_id === c.id).sort(byCode).map(p => `<tr><td>${esc(c.name)}</td><td class="mono">${esc(p.code)}</td><td>${esc(p.name)}</td><td><input type="checkbox" ${p.is_grand ? "checked" : ""} onchange="updPrize('${p.id}',{is_grand:this.checked})"></td><td><input value="${esc(p.description || "")}" placeholder="Descripción" onchange="updPrize('${p.id}',{description:this.value})"></td><td>${imgCell(p)}</td><td>${p.claimed_by ? esc(who(p.claimed_by)) : "<span class='mute'>—</span>"}</td></tr>`)).join("")}</table></div>`;
   S.cats.forEach(c => qr($("pq-" + c.id), link("play", null, c.id), 120));
 }
 async function delCat(id) { if (confirm("¿Quitar la categoría y todos sus premios?")) { await q(sb.from("prize_categories").delete().eq("id", id)); load(); } }
@@ -401,38 +421,38 @@ function screen() {
   let h = "";
   if (!d || ph === "idle") {
     h = `<h1>Cena de fin de año</h1><div class="big mute">${S.win.length} ganadores hasta ahora</div>
-    <div class="row" style="justify-content:center;gap:2vw">${S.dyn.filter(z => winnersOf(z.id).length).map(z => `<div class="card"><div class="mute">${esc(z.name)}</div><div class="win">🏆 ${winnersOf(z.id).length} ganadores</div></div>`).join("")}</div>`;
+    <div class="row" style="justify-content:center;gap:2vw">${S.dyn.filter(z => winnersOf(z.id).length).map(z => `<div class="card"><div class="mute">${esc(z.name)}</div><div class="win">${winnersOf(z.id).length} ganadores</div></div>`).join("")}</div>`;
   } else if (ph === "lobby") {
-    h = `<h1>${d.type === "flash" ? "⚡ " : ""}${esc(d.name)}</h1>${d.prize ? `<div class="big gold">${esc(d.prize)}</div>` : ""}<div class="qr" id="qr"></div>
+    h = `<h1>${esc(d.name)}</h1>${d.prize ? `<div class="big">${esc(d.prize)}</div>` : ""}<div class="qr" id="qr"></div>
     <div class="big">Escanea para unirte</div><div class="mute" style="font-size:1.6rem">${S.ent.filter(e => e.dynamic_id === d.id).length} participantes dentro</div>`;
   } else if (ph === "question" && x) {
     const n = S.ans.filter(a => a.question_id === x.id).length, tot = S.ent.filter(e => e.dynamic_id === d.id).length;
-    h = `<div class="mute" style="font-size:1.5rem">${d.type === "flash" ? "⚡ " : ""}${esc(d.name)}</div><div class="big">${esc(x.text)}</div>
+    h = `<div class="eyebrow">${esc(d.name)}</div><div class="big">${esc(x.text)}</div>
     <div class="opts">${x.options.map((o, i) => `<div class="opt"><span><b class="gold">${"ABCD"[i]}</b> ${esc(o)}</span></div>`).join("")}</div>
     <div class="mute" style="font-size:1.6rem">${n} de ${tot} han respondido</div>`;
   } else if (ph === "reveal" && x) {
     const c = x.options.map((_, i) => S.ans.filter(a => a.question_id === x.id && a.selected_index === i).length), mx = Math.max(1, ...c);
     h = `<div class="big">${esc(x.text)}</div><div class="opts">${x.options.map((o, i) => `<div class="opt ${i === x.correct_index ? "ok" : ""}"><i style="width:${c[i] / mx * 100}%"></i><span><b class="gold">${"ABCD"[i]}</b> ${esc(o)} · ${c[i]}</span></div>`).join("")}</div>
-    <div class="mute" style="font-size:1.5rem">${(d.type === "flash" ? fastest(d.id, x.id).slice(0, 5).map(a => `${esc(who(a.participant_id))} ${(a.client_ms / 1000).toFixed(2)} s`) : scores(d.id).slice(0, 3).map(r => `${esc(who(r.id))} ${r.pts} pt`)).join("  ·  ")}</div>`;
+    <div class="mute" style="font-size:1.5rem">${(d.type === "flash" ? fastest(d.id, x.id).slice(0, 5).map(a => `${esc(who(a.participant_id))} <span class="mono">${(a.client_ms / 1000).toFixed(2)} s</span>`) : scores(d.id).slice(0, 3).map(r => `${esc(who(r.id))} ${r.pts} pt`)).join("  ·  ")}</div>`;
   } else if (ph === "winner" && ws.length) {
     if (d.type === "raffle" && prevPhase && prevPhase !== "winner") { spinAnim(d); return; }
     h = boardHTML(d);
   } else h = `<h1>${esc(d?.name || "")}</h1>`;
-  $("app").innerHTML = `<div class="scr">${h}</div>`;
+  $("app").innerHTML = `<div class="scr">${logo()}${h}</div>`;
   if (ph === "lobby") qr($("qr"), link("play", d.id), 320);
 }
 function screenPrizes() {
   const c = S.cats.find(c => c.id === S.gs.category_id); if (!c) return;
   const ps = S.prizes.filter(p => p.category_id === c.id && !p.is_grand).sort(byCode);
-  $("app").innerHTML = `<div class="scr"><h1>${esc(c.name)}</h1><div class="qr" id="qr"></div><div class="big">Escanea y elige un número</div>
-  <div class="board">${ps.map(p => p.claimed_by ? `<div class="bw gold">${p.image_url ? `<img class="thumb" src="${esc(p.image_url)}" alt="">` : ""}#${esc(p.code)} ${esc(who(p.claimed_by))}<small>${esc(p.name)}</small></div>` : `<div class="bw">#${esc(p.code)}</div>`).join("")}</div></div>`;
+  $("app").innerHTML = `<div class="scr">${logo()}<h1>${esc(c.name)}</h1><div class="qr" id="qr"></div><div class="big">Escanea y elige un número</div>
+  <div class="board">${ps.map(p => p.claimed_by ? `<div class="bw hit">${p.image_url ? `<img class="thumb" src="${esc(p.image_url)}" alt="">` : ""}<span class="mono">#${esc(p.code)}</span> ${esc(who(p.claimed_by))}<small>${esc(p.name)}</small></div>` : `<div class="bw"><span class="mono">#${esc(p.code)}</span></div>`).join("")}</div></div>`;
   qr($("qr"), link("play", null, c.id), 220);
 }
 function screenGrand() {
   const g = S.gs, pid = g.grand_winner, prize = S.prizes.find(p => p.is_grand && p.claimed_by === pid);
   $("app").innerHTML = prize
-    ? `<div class="scr"><div class="mute" style="font-size:1.6rem">🎁 Premio mayor</div><h1 class="gold">${esc(who(pid))}</h1><div class="big">¡se ha ganado!</div>${prize.image_url ? `<img class="gimg" src="${esc(prize.image_url)}" alt="">` : ""}<div class="big gold">${esc(prize.name)}</div>${prize.description ? `<div class="mute" style="font-size:1.8rem;max-width:900px">${esc(prize.description)}</div>` : ""}</div>`
-    : `<div class="scr"><div class="mute" style="font-size:1.6rem">🎯 Premio mayor</div><h1 class="gold">${esc(who(pid))}</h1><div class="big">está escogiendo su premio…</div></div>`;
+    ? `<div class="scr">${logo()}<div class="eyebrow">Premio mayor</div><h1>${esc(who(pid))}</h1><div class="big">¡se ha ganado!</div>${prize.image_url ? `<img class="gimg" src="${esc(prize.image_url)}" alt="">` : ""}<div class="big">${esc(prize.name)}</div>${prize.description ? `<div class="mute" style="font-size:1.8rem;max-width:900px">${esc(prize.description)}</div>` : ""}</div>`
+    : `<div class="scr">${logo()}<div class="eyebrow">Premio mayor</div><h1>${esc(who(pid))}</h1><div class="big">está escogiendo su premio…</div></div>`;
 }
 let wSeq = null;
 function screenWheel() {
@@ -440,18 +460,19 @@ function screenWheel() {
   const ws = winnersOf(d.id), pick = S.people.find(p => p.id === g.wheel_pick && ws.some(w => w.participant_id === p.id));
   const seq = g.wheel_seq || 0, animate = wSeq !== null && seq > wSeq && !!pick; wSeq = seq;
   const pool = wheelPool(), list = (pick ? [...pool, pick] : pool).sort((a, b) => a.name.localeCompare(b.name)), total = list.reduce((a, p) => a + Number(p.multiplier), 0) || 1;
-  $("app").innerHTML = `<div class="scr"><div class="mute" style="font-size:1.6rem">🎡 ${esc(d.name)}</div>
+  $("app").innerHTML = `<div class="scr">${logo()}<div class="eyebrow">${esc(d.name)}</div>
   <div class="wheelbox"><div class="pointer"></div><canvas id="wheel" width="800" height="800"></canvas></div>
-  <div class="big gold" id="wname">${animate ? "…" : pick ? "🏆 " + esc(pick.name) : list.length ? "¡A girar!" : "Ya no quedan participantes"}</div>
+  <div class="big" id="wname">${animate ? "…" : pick ? "" + esc(pick.name) : list.length ? "¡A girar!" : "Ya no quedan participantes"}</div>
   <div class="mute" style="font-size:1.4rem">${pool.length} en la ruleta · ${ws.length} de ${d.winner_count} ganadores</div></div>`;
-  const cv = $("wheel"), x = cv.getContext("2d"), R = 400, cols = ["#e3b23c", "#2c5a3c", "#a9c1b4", "#1a4136", "#c98f1f", "#3d7a5a"], mid = {}; let a = -Math.PI / 2;
+  const cv = $("wheel"), x = cv.getContext("2d"), R = 400, cols = ["#D8D1C3", "#252321", "#F5F1EA", "#252321"], mid = {}; let a = -Math.PI / 2;
   list.forEach((p, i) => {
     const sw = Number(p.multiplier) / total * 2 * Math.PI;
     x.beginPath(); x.moveTo(R, R); x.arc(R, R, R - 6, a, a + sw); x.closePath(); x.fillStyle = cols[i % cols.length]; x.fill();
-    if (list.length < 80) { x.strokeStyle = "#12332b"; x.lineWidth = 2; x.stroke(); }
+    if (list.length < 80) { x.strokeStyle = "#1A1713"; x.lineWidth = 2; x.stroke(); }
     mid[p.id] = (a + sw / 2 + Math.PI / 2) * 180 / Math.PI; a += sw;
   });
-  x.beginPath(); x.arc(R, R, 46, 0, 7); x.fillStyle = "#12332b"; x.fill();
+  x.beginPath(); x.arc(R, R, R - 6, 0, 7); x.strokeStyle = "rgba(216,209,195,.35)"; x.lineWidth = 3; x.stroke();
+  x.beginPath(); x.arc(R, R, 46, 0, 7); x.fillStyle = "#1A1713"; x.fill();
   const c = pick ? mid[pick.id] : 0;
   if (animate) {
     spinning = true; cv.style.transform = "rotate(0deg)"; void cv.offsetWidth;
@@ -459,16 +480,16 @@ function screenWheel() {
     setTimeout(() => { spinning = false; draw(); }, 6400);
   } else if (pick) cv.style.transform = `rotate(${-c}deg)`;
 }
-const cells = ws => ws.map((w, i) => { const pz = S.prizes.find(p => p.claimed_by === w.participant_id), t = w.detail?.ms != null ? ` · ${(w.detail.ms / 1000).toFixed(2)} s` : ""; return `<div class="bw"><b class="gold">${i + 1}</b> ${esc(who(w.participant_id))}${t}<small>${pz ? esc(pz.name) + " · #" + esc(pz.code) : "Sin elegir premio"}</small></div>`; }).join("");
-const boardHTML = d => `<div class="big gold">${esc(d.name)}</div><div class="board">${cells(winnersOf(d.id))}</div>`;
+const cells = ws => ws.map((w, i) => { const pz = S.prizes.find(p => p.claimed_by === w.participant_id), t = w.detail?.ms != null ? ` · <span class="mono">${(w.detail.ms / 1000).toFixed(2)} s</span>` : ""; return `<div class="bw"><b class="gold">${i + 1}</b> ${esc(who(w.participant_id))}${t}<small>${pz ? esc(pz.name) + ' · <span class="mono">#' + esc(pz.code) + "</span>" : "Sin elegir premio"}</small></div>`; }).join("");
+const boardHTML = d => `<div class="big">${esc(d.name)}</div><div class="board">${cells(winnersOf(d.id))}</div>`;
 function board() {
-  $("app").innerHTML = `<div class="wrap"><h1>Ganadores</h1>${S.dyn.map(d => { const ws = winnersOf(d.id); return ws.length ? `<div class="card"><h3>${esc(d.name)} · ${ws.length}</h3><div class="board">${cells(ws)}</div></div>` : ""; }).join("")}</div>`;
+  $("app").innerHTML = `<div class="wrap">${logo()}<h1>Ganadores</h1>${S.dyn.map(d => { const ws = winnersOf(d.id); return ws.length ? `<div class="card"><h3>${esc(d.name)} · ${ws.length}</h3><div class="board">${cells(ws)}</div></div>` : ""; }).join("")}</div>`;
 }
 function spinAnim(d) {
   spinning = true; const pool = S.ent.filter(e => e.dynamic_id === d.id).map(e => who(e.participant_id)); let n = 0;
-  $("app").innerHTML = `<div class="scr"><div class="big mute">${esc(d.name)}</div><h1 class="gold" id="sp"></h1></div>`;
+  $("app").innerHTML = `<div class="scr">${logo()}<div class="eyebrow">${esc(d.name)}</div><h1 id="sp"></h1></div>`;
   const t = setInterval(() => {
-    if (++n > 30) { clearInterval(t); spinning = false; $("app").innerHTML = `<div class="scr">${boardHTML(d)}</div>`; return; }
+    if (++n > 30) { clearInterval(t); spinning = false; $("app").innerHTML = `<div class="scr">${logo()}${boardHTML(d)}</div>`; return; }
     $("sp").textContent = pool[Math.floor(Math.random() * pool.length)] || "…";
   }, 100);
 }
@@ -480,7 +501,7 @@ let joining = false, shownQ, shownAt;
 function play() {
   const me = S.people.find(p => p.id === localStorage.me);
   if (!me) {
-    $("app").innerHTML = `<div class="ph"><h2>¡Bienvenido!</h2><p class="mute">Elige tu nombre para participar.</p>
+    $("app").innerHTML = `<div class="ph">${logo()}<h2>¡Bienvenido!</h2><p class="mute">Elige tu nombre para participar.</p>
     <div class="row"><select id="who" style="flex:1"><option value="">Mi nombre…</option>${S.people.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select><button class="b" onclick="iAm()">Entrar</button></div>
     <div class="card"><b>¿No estás en la lista?</b><div class="row"><input id="rn" placeholder="Tu nombre" style="flex:1 1 100%"><input id="ry" type="number" min="0" placeholder="Años en la empresa" style="flex:1"><button class="b" onclick="register()">Registrarme</button></div></div></div>`;
     return;
@@ -493,24 +514,24 @@ function play() {
   else {
     if (!S.ent.some(e => e.dynamic_id === D && e.participant_id === me.id) && !joining) { joining = true; q(sb.from("entries").upsert({ dynamic_id: D, participant_id: me.id })).then(() => { joining = false; load(); }); }
     const ph = g.phase, a = x && S.ans.find(a => a.question_id === x.id && a.participant_id === me.id);
-    if (ph === "lobby") b = `<h3>${esc(d.name)}</h3><p>✅ Ya estás dentro. Mira la pantalla.</p>`;
+    if (ph === "lobby") b = `<h3>${esc(d.name)}</h3><p>Ya estás dentro. Mira la pantalla.</p>`;
     else if (ph === "question" && x) {
       if (shownQ !== x.id) { shownQ = x.id; shownAt = performance.now(); }
       b = `<h3>${esc(x.text)}</h3>${x.options.map((o, i) => `<button class="opt ${a?.selected_index === i ? "sel" : ""}" onclick="answer('${x.id}',${i})" ${a ? "disabled" : ""}>${"ABCD"[i]}. ${esc(o)}</button>`).join("")}${a ? `<p class="mute">Respuesta enviada. Espera el resultado.</p>` : ""}`;
     }
-    else if (ph === "reveal" && x) b = a ? `<h2>${a.is_correct ? "✅ ¡Correcto!" : "❌ Esta vez no"}</h2>` : `<p class="mute">No respondiste a tiempo.</p>`;
-    else if (ph === "winner") { const mine = S.win.find(w => w.dynamic_id === D && w.participant_id === me.id); b = mine ? `<h2 class="gold">🏆 ¡Ganaste!</h2><p>Pasa a elegir tu premio cuando se abra una categoría.</p>` : `<p>Gracias por jugar. Esta vez no salió tu nombre, ¡sigue participando en las siguientes!</p>`; }
+    else if (ph === "reveal" && x) b = a ? `<h2>${a.is_correct ? "¡Correcto!" : "Esta vez no"}</h2>` : `<p class="mute">No respondiste a tiempo.</p>`;
+    else if (ph === "winner") { const mine = S.win.find(w => w.dynamic_id === D && w.participant_id === me.id); b = mine ? `<h2>¡Ganaste!</h2><p>Pasa a elegir tu premio cuando se abra una categoría.</p>` : `<p>Gracias por jugar. Esta vez no salió tu nombre, ¡sigue participando en las siguientes!</p>`; }
     else b = `<p class="mute">Mira la pantalla…</p>`;
   }
-  $("app").innerHTML = `<div class="ph"><div class="mute">Hola, ${esc(me.name)} · <a href="#" style="color:var(--mute)" onclick="localStorage.removeItem('me');draw();return false">no soy yo</a></div>${b}</div>`;
+  $("app").innerHTML = `<div class="ph">${logo()}<div class="mute">Hola, ${esc(me.name)} · <a href="#" style="color:var(--mute)" onclick="localStorage.removeItem('me');draw();return false">no soy yo</a></div>${b}</div>`;
 }
 function playPrize(me) {
   const g = S.gs, c = S.cats.find(c => c.id === C), mine = S.prizes.find(p => p.claimed_by === me.id); let b;
-  if (mine) b = `${mine.image_url ? `<img class="pimg" src="${esc(mine.image_url)}" alt="">` : ""}<h2 class="gold">🎁 ${esc(mine.name)}</h2><p>Tu número: #${esc(mine.code)}. Muestra esta pantalla para recogerlo.</p>`;
+  if (mine) b = `${mine.image_url ? `<img class="pimg" src="${esc(mine.image_url)}" alt="">` : ""}<h2>${esc(mine.name)}</h2><p>Tu número: <span class="mono">#${esc(mine.code)}</span>. Muestra esta pantalla para recogerlo.</p>`;
   else if (!S.win.some(w => w.participant_id === me.id)) b = `<p>Este QR es solo para ganadores. ¡Suerte en la siguiente dinámica!</p>`;
   else if (!c || g.phase !== "prizes" || g.category_id !== C) b = `<h3>${esc(c?.name || "Premios")}</h3><p class="mute">Esta categoría aún no abre. Espera la indicación.</p>`;
   else b = `<h3>${esc(c.name)}</h3><p>Elige un número:</p><div class="nums">${S.prizes.filter(p => p.category_id === C && !p.is_grand).sort(byCode).map(p => `<button class="opt" ${p.claimed_by ? "disabled" : ""} onclick="claim('${p.id}')">${esc(p.code)}</button>`).join("")}</div>`;
-  $("app").innerHTML = `<div class="ph"><div class="mute">Hola, ${esc(me.name)}</div>${b}</div>`;
+  $("app").innerHTML = `<div class="ph">${logo()}<div class="mute">Hola, ${esc(me.name)}</div>${b}</div>`;
 }
 async function claim(id) {
   const r = await q(sb.rpc("claim_prize", { p_prize: id, p_participant: localStorage.me }));
