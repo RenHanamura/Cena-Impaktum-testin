@@ -1,310 +1,108 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cena de fin de año</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Figtree:wght@400;600&display=swap"
-    rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
- <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
- <style>
-    :root {
-      --bg: #12332b;
-      --panel: #1a4136;
-      --line: #2f5f51;
-      --ink: #f3eedc;
-      --mute: #a9c1b4;
-      --gold: #e3b23c;
-      --bad: #ff8f7a
-    }
-
-    * {
-      box-sizing: border-box
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 16px/1.5 Figtree, system-ui, sans-serif
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: Fraunces, Georgia, serif;
-      margin: 0
-    }
-
-    .wrap {
-      max-width: 960px;
-      margin: auto;
-      padding: 20px
-    }
-
-    nav {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin: 12px 0
-    }
-
-    nav button {
-      background: none;
-      border: 1px solid var(--line);
-      color: var(--mute);
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      font: inherit
-    }
-
-    nav button.on {
-      background: var(--gold);
-      color: #12332b;
-      border-color: var(--gold);
-      font-weight: 600
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 16px;
-      margin: 12px 0
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px
-    }
-
-    input,
-    select,
-    .b {
-      font: inherit;
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background: #0f2a23;
-      color: var(--ink)
-    }
-
-    .b {
-      background: var(--gold);
-      color: #12332b;
-      font-weight: 600;
-      cursor: pointer;
-      border-color: var(--gold)
-    }
-
-    .b.alt {
-      background: none;
-      color: var(--ink);
-      border-color: var(--line)
-    }
-
-    .b.on {
-      outline: 2px solid var(--ink)
-    }
-
-    .row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin: 8px 0
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse
-    }
-
-    td,
-    th {
-      text-align: left;
-      padding: 6px 8px;
-      border-bottom: 1px solid var(--line)
-    }
-
-    .mute {
-      color: var(--mute)
-    }
-
-    .win {
-      color: var(--gold);
-      font-family: Fraunces, serif;
-      font-size: 1.3rem
-    }
-
-    .qr {
-      background: #f3eedc;
-      padding: 10px;
-      border-radius: 8px;
-      display: inline-block
-    }
-
-    /* pantalla grande */
-    .scr {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 4vw;
-      gap: 2vw
-    }
-
-    .scr h1 {
-      font-size: clamp(2.4rem, 7vw, 6rem);
-      font-weight: 800;
-      letter-spacing: -.02em
-    }
-
-    .scr .big {
-      font-family: Fraunces, serif;
-      font-size: clamp(1.8rem, 5vw, 4rem);
-      line-height: 1.15
-    }
-
-    .opts {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5vw;
-      width: 100%;
-      max-width: 1200px
-    }
-
-    .opt {
-      position: relative;
-      overflow: hidden;
-      background: var(--panel);
-      border: 2px solid var(--line);
-      border-radius: 12px;
-      padding: 1.4vw 2vw;
-      font-size: clamp(1.1rem, 2.6vw, 2.2rem);
-      text-align: left
-    }
-
-    .opt.ok {
-      border-color: var(--gold);
-      background: #2c5a3c
-    }
-
-    .opt i {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      background: rgba(227, 178, 60, .22)
-    }
-
-    .opt span {
-      position: relative
-    }
-
-    .gold {
-      color: var(--gold)
-    }
-
-    /* celular */
-    .ph {
-      max-width: 480px;
-      margin: auto;
-      padding: 20px;
-      min-height: 100vh
-    }
-
-    .ph .opt {
-      width: 100%;
-      display: block;
-      margin: 10px 0;
-      cursor: pointer;
-      color: var(--ink);
-      font: inherit;
-      font-size: 1.15rem
-    }
-
-    .ph .opt.sel {
-      border-color: var(--gold);
-      background: #2c5a3c
-    }
-
-    .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8vw;width:100%;max-width:1400px;text-align:left}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cena de fin de año</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#12332b;--panel:#1a4136;--line:#2f5f51;--ink:#f3eedc;--mute:#a9c1b4;--gold:#e3b23c;--bad:#ff8f7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+.wrap{max-width:960px;margin:auto;padding:20px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+nav button{background:none;border:1px solid var(--line);color:var(--mute);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit}
+nav button.on{background:var(--gold);color:#12332b;border-color:var(--gold);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+input,select,.b{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:#0f2a23;color:var(--ink)}
+.b{background:var(--gold);color:#12332b;font-weight:600;cursor:pointer;border-color:var(--gold)}
+.b.alt{background:none;color:var(--ink);border-color:var(--line)}
+.b.on{outline:2px solid var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.mute{color:var(--mute)}
+.win{color:var(--gold);font-family:Fraunces,serif;font-size:1.3rem}
+.qr{background:#f3eedc;padding:10px;border-radius:8px;display:inline-block}
+.gold{color:var(--gold)}
+.thumb{width:44px;height:44px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px}
+.pimg{width:100%;max-height:50vh;object-fit:contain;border-radius:12px;margin:12px 0}
+.wheelbox{position:relative;width:min(62vh,80vw)}
+.wheelbox canvas{width:100%;height:auto;border-radius:50%;display:block}
+.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:46px solid var(--ink);z-index:2;filter:drop-shadow(0 2px 4px #0008)}
+.gimg{max-height:42vh;max-width:80vw;object-fit:contain;border-radius:16px}
+/* pantalla grande */
+.scr{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vw;gap:2vw}
+.scr h1{font-size:clamp(2.4rem,7vw,6rem);font-weight:800;letter-spacing:-.02em}
+.scr .big{font-family:Fraunces,serif;font-size:clamp(1.8rem,5vw,4rem);line-height:1.15}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:1.5vw;width:100%;max-width:1200px}
+.opt{position:relative;overflow:hidden;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:1.4vw 2vw;font-size:clamp(1.1rem,2.6vw,2.2rem);text-align:left}
+.opt.ok{border-color:var(--gold);background:#2c5a3c}
+.opt i{position:absolute;left:0;top:0;bottom:0;background:rgba(227,178,60,.22)}
+.opt span{position:relative}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8vw;width:100%;max-width:1400px;text-align:left}
 .bw{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.5vw 1vw;font-size:clamp(1rem,1.7vw,1.5rem)}
 .bw small{display:block;color:var(--mute);font-size:.7em}
-
+/* celular */
+.ph{max-width:480px;margin:auto;padding:20px;min-height:100vh}
+.ph .opt{width:100%;display:block;margin:10px 0;cursor:pointer;color:var(--ink);font:inherit;font-size:1.15rem}
+.ph .opt.sel{border-color:var(--gold);background:#2c5a3c}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .nums .opt{margin:0;text-align:center;padding:14px 0}
 .nums .opt:disabled{opacity:.25}
-
-    :focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 2px
-    }
-
-    #msg {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ink);
-      color: #12332b;
-      padding: 10px 18px;
-      border-radius: 8px;
-      display: none;
-      z-index: 9
-    }
-  </style>
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#12332b;padding:10px 18px;border-radius:8px;display:none;z-index:9}
+</style>
 </head>
-
 <body>
-  <div id="app"></div>
-  <div id="msg"></div>
-  <script>
-    // ============ CONFIGURACIÓN ============
-    const SUPABASE_URL = "https://jwsadjiqcbnledvtpklz.supabase.co";
-    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp3c2FkamlxY2JubGVkdnRwa2x6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MDU5ODUsImV4cCI6MjExMjI4MTk4NX0.Mjp23RIK1UJ81xtNhop08xzEd2NOHCAublkLWKRWx3s";
-    // ========================================
-    const ADMIN_PIN = "1234";       // cámbialo
-    const PUBLIC_URL = "";          // URL pública donde alojes este archivo (si se deja vacío usa la actual)
-    // =======================================
-    // Vistas:  ?v=admin  (organizador) · ?v=screen  (pantalla grande) · ?v=play&d=ID  (celulares, vía QR)
+<div id="app"></div><div id="msg"></div>
+<script>
+// ============ CONFIGURACIÓN ============
+const SUPABASE_URL = "https://jwsadjiqcbnledvtpklz.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp3c2FkamlxY2JubGVkdnRwa2x6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MDU5ODUsImV4cCI6MjExMjI4MTk4NX0.Mjp23RIK1UJ81xtNhop08xzEd2NOHCAublkLWKRWx3s";
+const ADMIN_PIN = "1234";       // cámbialo
+const PUBLIC_URL = "";          // URL pública donde alojes este archivo (vacío = la actual)
+// =======================================
+// Vistas: ?v=admin (organizador) · ?v=screen (pantalla grande) · ?v=board (ganadores)
+//         ?v=play&d=ID (celulares, dinámica) · ?v=play&c=ID (celulares, categoría de premios)
 
-    const sb = SUPABASE_URL ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-    const P = new URLSearchParams(location.search), V = P.get("v") || "admin", D = P.get("d"), C = P.get("c");
-    const BASE = PUBLIC_URL || location.origin + location.pathname;
-    const link = (v, d, c) => `${BASE}?v=${v}${d ? "&d=" + d : ""}${c ? "&c=" + c : ""}`;
-    const $ = id => document.getElementById(id);
-    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const S = { people: [], dyn: [], qs: [], ans: [], win: [], ent: [], gs: {}, prizes: [], cats: [] };
-    const dyn = id => S.dyn.find(d => d.id === id), who = id => S.people.find(p => p.id === id)?.name ?? "—";
-    const winnersOf = id => S.win.filter(w => w.dynamic_id === id).sort((a, b) => (a.rank || 0) - (b.rank || 0));
-    const toast = (t) => { const m = $("msg"); m.textContent = t; m.style.display = "block"; setTimeout(() => m.style.display = "none", 2500); };
-    async function q(p) { const r = await p; if (r.error) { toast(r.error.message); throw r.error; } return r.data; }
-    const qr = (el, text, size) => { el.innerHTML = ""; new QRCode(el, { text, width: size, height: size, colorDark: "#12332b", colorLight: "#f3eedc" }); };
+const sb = SUPABASE_URL ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const P = new URLSearchParams(location.search), V = P.get("v") || "admin", D = P.get("d"), C = P.get("c");
+const BASE = PUBLIC_URL || location.origin + location.pathname;
+const link = (v, d, c) => `${BASE}?v=${v}${d ? "&d=" + d : ""}${c ? "&c=" + c : ""}`;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = v => String(v || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const S = { people: [], dyn: [], qs: [], ans: [], win: [], ent: [], gs: {}, prizes: [], cats: [] };
+const dyn = id => S.dyn.find(d => d.id === id), who = id => S.people.find(p => p.id === id)?.name ?? "—";
+const winnersOf = id => S.win.filter(w => w.dynamic_id === id).sort((a, b) => (a.rank || 0) - (b.rank || 0));
+const byCode = (a, b) => String(a.code).localeCompare(String(b.code), undefined, { numeric: true });
+const hasQs = d => d.type === "quiz" || d.type === "flash";
+const wheelPool = () => { const won = new Set(S.win.map(w => w.participant_id)); return S.people.filter(p => !won.has(p.id)); };
+const toast = t => { const m = $("msg"); m.textContent = t; m.style.display = "block"; setTimeout(() => m.style.display = "none", 2500); };
+async function q(p) { const r = await p; if (r.error) { toast(r.error.message); throw r.error; } return r.data; }
+const qr = (el, text, size) => { el.innerHTML = ""; new QRCode(el, { text, width: size, height: size, colorDark: "#12332b", colorLight: "#f3eedc" }); };
 
-    // ---------- Datos + tiempo real ----------
-    let last = "", dirty = false, prevPhase;
-    async function load() {
-      if (!sb) { $("app").innerHTML = `<div class="wrap card">Configura SUPABASE_URL y SUPABASE_ANON_KEY al inicio del archivo.</div>`; return; }
-      const [people, dynamics, qs, ans, win, ent, gs, prizes, cats] = await Promise.all(["participants", "dynamics", "questions", "answers", "winners", "entries","game_state", "prizes", "prize_categories"].map(t => q(sb.from(t).select("*"))));
-Object.assign(S, { people: people.sort((a, b) => a.name.localeCompare(b.name)), dyn: dynamics.sort((a, b) => a.position - b.position), qs: qs.sort((a, b) => a.position - b.position), ans, win, ent, gs: gs[0] || {},prizes, cats: cats.sort((a, b) => a.name.localeCompare(b.name)) })
-      const sig = JSON.stringify(S); if (sig === last) return; last = sig;
-      if (typing()) { dirty = true; return; }
-      draw();
-    }
-    const typing = () => V === "admin" && /INPUT|SELECT/.test(document.activeElement?.tagName) && document.activeElement.type !== "checkbox";
-    document.addEventListener("focusout", () => setTimeout(() => { if (dirty && !typing()) { dirty = false; draw(); } }, 80));
-    let t0; const soon = () => { clearTimeout(t0); t0 = setTimeout(load, 250); };
-    function draw() { ({ admin, screen, play, board })[V]?.(); prevPhase = S.gs.phase; }
-    function start() {
+// ---------- Datos + tiempo real ----------
+let last = "", dirty = false, prevPhase;
+async function load() {
+  if (!sb) { $("app").innerHTML = `<div class="wrap card">Configura SUPABASE_URL y SUPABASE_ANON_KEY al inicio del archivo.</div>`; return; }
+  const [people, dynamics, qs, ans, win, ent, gs, prizes, cats] = await Promise.all(["participants", "dynamics", "questions", "answers", "winners", "entries", "game_state", "prizes", "prize_categories"].map(t => q(sb.from(t).select("*"))));
+  Object.assign(S, { people: people.sort((a, b) => a.name.localeCompare(b.name)), dyn: dynamics.sort((a, b) => a.position - b.position), qs: qs.sort((a, b) => a.position - b.position), ans, win, ent, gs: gs[0] || {}, prizes, cats: cats.sort((a, b) => a.name.localeCompare(b.name)) });
+  const sig = JSON.stringify(S); if (sig === last) return; last = sig;
+  if (typing()) { dirty = true; return; }
+  draw();
+}
+const typing = () => V === "admin" && /INPUT|SELECT/.test(document.activeElement?.tagName) && !["checkbox", "file"].includes(document.activeElement.type);
+document.addEventListener("focusout", () => setTimeout(() => { if (dirty && !typing()) { dirty = false; draw(); } }, 80));
+let t0; const soon = () => { clearTimeout(t0); t0 = setTimeout(load, 250); };
+function draw() { ({ admin, screen, play, board })[V]?.(); prevPhase = S.gs.phase; }
+function start() {
   if (V === "admin" && sessionStorage.ok !== "1") { if (prompt("PIN de administrador") !== ADMIN_PIN) { document.body.innerHTML = "<p style='padding:20px'>Acceso restringido.</p>"; return; } sessionStorage.ok = "1"; }
   load();
   if (sb) {
@@ -313,78 +111,43 @@ Object.assign(S, { people: people.sort((a, b) => a.name.localeCompare(b.name)), 
   }
 }
 
-    // ---------- Lógica común ----------
-    function weightedPick(list) {
-      const total = list.reduce((a, p) => a + Number(p.multiplier), 0); let r = Math.random() * total;
-      for (const p of list) { r -= Number(p.multiplier); if (r <= 0) return { p, prob: p.multiplier / total }; }
-      return { p: list.at(-1), prob: 0 };
-    }
-    function scores(did) {
-      const m = {}; S.ans.forEach(a => { const x = S.qs.find(x => x.id === a.question_id); if (x?.dynamic_id !== did) return; m[a.participant_id] = (m[a.participant_id] || 0) + (a.is_correct ? x.points : 0); });
-      return Object.entries(m).map(([id, pts]) => ({ id, pts })).sort((a, b) => b.pts - a.pts);
-    }
-    const setGS = patch => q(sb.from("game_state").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1)).then(load);
-  function pickMany(list, n) {
+// ---------- Lógica común ----------
+function weightedPick(list) {
+  const total = list.reduce((a, p) => a + Number(p.multiplier), 0); let r = Math.random() * total;
+  for (const p of list) { r -= Number(p.multiplier); if (r <= 0) return { p, prob: p.multiplier / total }; }
+  return { p: list.at(-1), prob: 0 };
+}
+function pickMany(list, n) {
   const pool = [...list], out = [];
   while (out.length < n && pool.length) { const { p } = weightedPick(pool); out.push(p); pool.splice(pool.indexOf(p), 1); }
   return out;
 }
-const prizeSlots = did => S.prizes.filter(p => p.dynamic_id === did).flatMap(p => Array(p.quantity).fill(p.id));
+function scores(did) {
+  const m = {};
+  S.ans.forEach(a => { const x = S.qs.find(x => x.id === a.question_id); if (x?.dynamic_id !== did) return; m[a.participant_id] = (m[a.participant_id] || 0) + (a.is_correct ? x.points : 0); });
+  return Object.entries(m).map(([id, pts]) => ({ id, pts })).sort((a, b) => b.pts - a.pts);
+}
+const fastest = (did, qid) => S.ans.filter(a => a.question_id === qid && a.is_correct).sort((a, b) => a.client_ms - b.client_ms);
+const wonElsewhere = did => new Set(S.win.filter(w => w.dynamic_id !== did).map(w => w.participant_id));
+const setGS = patch => q(sb.from("game_state").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1)).then(load);
 async function saveWinners(did, people, method) {
-  const slots = prizeSlots(did);
   const rows = people.map((p, i) => ({ dynamic_id: did, participant_id: p.id, rank: i + 1, method, detail: { multiplier: p.multiplier, ms: p.ms } }));
   await q(sb.from("winners").delete().eq("dynamic_id", did));
   await q(sb.from("winners").insert(rows));
   await q(sb.from("dynamics").update({ status: "finished" }).eq("id", did));
 }
-const wonElsewhere = did => new Set(S.win.filter(w => w.dynamic_id !== did).map(w => w.participant_id));
-
-const fastest = (did, qid) => S.ans.filter(a => a.question_id === qid && a.is_correct).sort((a, b) => a.client_ms - b.client_ms);
-async function flashWinners(did) {
-  const n = dyn(did).winner_count || 25, won = wonElsewhere(did), x = S.qs.find(x => x.dynamic_id === did);
-  const ok = fastest(did, x?.id).filter(a => !won.has(a.participant_id)).slice(0, n);
-  if (!ok.length) return toast("Nadie respondió bien");
-  await saveWinners(did, ok.map(a => ({ ...S.people.find(p => p.id === a.participant_id), ms: a.client_ms })), "flash");
-  setGS({ phase: "winner" });
-}
-    // =====================================================
-    //  ADMIN
-    // =====================================================
-    let tab = "live", quizId;
-    const TABS = [["live", "En vivo"], ["dyn", "Dinámicas"], ["qs", "Preguntas"], ["people", "Participantes"], ["winners", "Ganadores"], ["prizes", "Premios"]]
-    function admin() {
-      quizId ??= S.dyn.find(d => d.type !== "raffle")?.id;
-      $("app").innerHTML = `<div class="wrap"><h2>Panel del organizador</h2>
-  <div class="row"><a class="b" href="${link("screen")}" target="_blank">Abrir pantalla grande</a><span class="mute">Proyecta esa pestaña. Los celulares entran escaneando el QR.</span></div>
-  <nav>${TABS.map(([k, l]) => `<button class="${k === tab ? "on" : ""}" onclick="tab='${k}';draw()">${l}</button>`).join("")}</nav>
-  <div id="pane"></div></div>`;
-      ({ live: aLive, dyn: aDyn, qs: aQs, people: aPeople, winners: aWinners, prizes: aPrizes })[tab]();
-    }
-    function aLive() {
-      const g = S.gs, d = dyn(g.dynamic_id);
-      if (!d || g.phase === "idle") { $("pane").innerHTML = `<div class="card mute">No hay dinámica activa. Lánzala desde la pestaña Dinámicas.</div>`; return; }
-      const joined = S.ent.filter(e => e.dynamic_id === d.id), ws = winnersOf(d.id);
-      let body = "";
-      if (d.type !== "raffle") {
-        const ql = S.qs.filter(x => x.dynamic_id === d.id);
-        body = `<div class="card"><h3>Preguntas</h3>${ql.map((x, i) => `<div class="row"><button class="b ${g.question_id === x.id && g.phase === "question" ? "on" : "alt"}" onclick="setGS({question_id:'${x.id}',phase:'question'})">Lanzar</button> ${i + 1}. ${esc(x.text)} <span class="mute">${S.ans.filter(a => a.question_id === x.id).length} resp.</span></div>`).join("") || `<span class="mute">Sin preguntas.</span>`}
-    <div class="row"><button class="b" onclick="setGS({phase:'reveal'})">Mostrar respuesta</button><button class="b" onclick="${d.type === 'flash' ? 'flashWinners' : 'quizWinner'}('${d.id}')">Declarar ganador</button></div></div>
-       <div class="card"><h3>${d.type === "flash" ? "⚡ Más rápidos" : "Puntajes"}</h3><table>${(d.type === "flash" ? fastest(d.id, g.question_id || ql[0]?.id).map(a => `<tr><td>${esc(who(a.participant_id))}</td><td>${(a.client_ms / 1000).toFixed(2)} s</td></tr>`) : scores(d.id).map(r => `<tr><td>${esc(who(r.id))}</td><td>${r.pts} pt</td></tr>`)).join("") || "<tr><td class='mute'>Sin respuestas</td></tr>"}</table></div>`;
-      } else {
-        const tot = joined.reduce((a, e) => a + Number(S.people.find(p => p.id === e.participant_id)?.multiplier || 1), 0);
-        body = `<div class="card"><div class="row"><button class="b" onclick="raffle('${d.id}')" ${ws.length ? "disabled" : ""}>Sortear</button></div>
-    <table>${joined.map(e => { const p = S.people.find(p => p.id === e.participant_id); return p ? `<tr><td>${esc(p.name)}</td><td>x${p.multiplier}</td><td class="mute">${(p.multiplier / tot * 100).toFixed(1)}%</td></tr>` : ""; }).join("")}</table></div>`;
-      }
-      $("pane").innerHTML = `<div class="card"><h3>${esc(d.name)}</h3><div class="mute">Fase: ${g.phase} · ${joined.length} se han unido</div>${ws.length ? `<div class="win">🏆 ${ws.length} ganadores</div>` : ""}
-  <div class="row"><button class="b alt" onclick="setGS({phase:'lobby'})">Volver al QR</button><button class="b alt" onclick="setGS({phase:'idle',dynamic_id:null,question_id:null})">Cerrar dinámica</button></div></div>${body}`;
-    }
-   async function quizWinner(did) {
-  const n = dyn(did).winner_count || 25, won = wonElsewhere(did);
-  const s = scores(did).filter(r => !won.has(r.id));
+async function quizWinner(did) {
+  const n = dyn(did).winner_count || 25, won = wonElsewhere(did), s = scores(did).filter(r => !won.has(r.id));
   if (!s.length) return toast("Sin respuestas");
   const cut = s[Math.min(n, s.length) - 1].pts, byId = r => S.people.find(p => p.id === r.id);
   const sure = s.filter(r => r.pts > cut).map(byId), tied = s.filter(r => r.pts === cut).map(byId);
   await saveWinners(did, [...sure, ...pickMany(tied, n - sure.length)].filter(Boolean), "quiz"); setGS({ phase: "winner" });
+}
+async function flashWinners(did) {
+  const n = dyn(did).winner_count || 25, won = wonElsewhere(did), x = S.qs.find(x => x.dynamic_id === did);
+  const ok = fastest(did, x?.id).filter(a => !won.has(a.participant_id)).slice(0, n);
+  if (!ok.length) return toast("Nadie respondió bien");
+  await saveWinners(did, ok.map(a => ({ ...S.people.find(p => p.id === a.participant_id), ms: a.client_ms })), "flash"); setGS({ phase: "winner" });
 }
 async function raffle(did) {
   const n = dyn(did).winner_count || 25, won = wonElsewhere(did);
@@ -392,220 +155,311 @@ async function raffle(did) {
   if (!pool.length) return toast("Nadie disponible para el sorteo");
   await saveWinners(did, pickMany(pool, n), "weighted_raffle"); setGS({ phase: "winner" });
 }
-    function aDyn() {
-  $("pane").innerHTML = `<div class="grid">${S.dyn.map(d => {
-    const ws = winnersOf(d.id); return `<div class="card"><h3>${d.position}. ${esc(d.name)}</h3>
-   <div class="row"><input value="${esc(d.name)}" onchange="upd('${d.id}',{name:this.value})">
-<select onchange="upd('${d.id}',{type:this.value})"><option value="quiz" ${d.type === "quiz" ? "selected" : ""}>Cuestionario</option><option value="flash" ${d.type === "flash" ? "selected" : ""}>⚡ Pregunta flash</option><option value="raffle" ${d.type === "raffle" ? "selected" : ""}>Sorteo</option></select>
-<input type="number" min="1" value="${d.winner_count}" style="width:80px" title="Ganadores" onchange="upd('${d.id}',{winner_count:+this.value})"></div>
-    <div class="mute">${ws.length} de ${d.winner_count} ganadores</div>
-    <div class="qr" id="qr-${d.id}"></div><div class="mute" style="word-break:break-all;font-size:.75rem">${link("play", d.id)}</div>
-    <div class="row"><button class="b" onclick="launch('${d.id}')">Lanzar</button>${ws.length ? `<button class="b alt" onclick="resetW('${d.id}')">Reiniciar</button>` : ""}</div>
-    ${ws.length ? `<div class="win">🏆 ${ws.length} ganadores</div>` : ""}</div>`;
-  }).join("")}</div>`;
-  S.dyn.forEach(d => qr($("qr-" + d.id), link("play", d.id), 140));
-}
-    const upd = (id, patch) => q(sb.from("dynamics").update(patch).eq("id", id)).then(load);
-    const launch = async id => { await q(sb.from("dynamics").update({ status: "active" }).eq("id", id)); tab = "live"; setGS({ dynamic_id: id, question_id: null, phase: "lobby" }); };
-    async function resetW(id) { if (confirm("¿Borrar ganador?")) { await q(sb.from("winners").delete().eq("dynamic_id", id)); upd(id, { status: "pending" }); } }
-    function aQs() {
-      const qd = S.dyn.filter(d => d.type !== "raffle"); if (!qd.length) { $("pane").innerHTML = `<div class="card mute">Ninguna dinámica es cuestionario.</div>`; return; }
-      const ql = S.qs.filter(x => x.dynamic_id === quizId);
-      $("pane").innerHTML = `<select onchange="quizId=this.value;draw()">${qd.map(d => `<option value="${d.id}" ${d.id === quizId ? "selected" : ""}>${esc(d.name)}</option>`).join("")}</select>
-  <div class="card"><h3>Nueva pregunta</h3><div class="row"><input id="qt" placeholder="Pregunta" style="flex:1 1 100%"></div>
-  <div class="row">${[0, 1, 2, 3].map(i => `<input id="qo${i}" placeholder="Opción ${i + 1}">`).join("")}</div>
-  <div class="row"><select id="qc">${[0, 1, 2, 3].map(i => `<option value="${i}">Opción correcta: ${i + 1}</option>`).join("")}</select><input id="qp" type="number" min="1" value="1" style="width:80px" title="Puntos"><button class="b" onclick="addQ()">Agregar</button></div></div>
-  <div class="card">${ql.map((x, i) => `<div class="row">${i + 1}. ${esc(x.text)} <span class="mute">(${x.points} pt)</span><button class="b alt" onclick="delQ('${x.id}')">Quitar</button></div>`).join("") || `<span class="mute">Sin preguntas.</span>`}</div>`;
-    }
-    async function addQ() {
-      if (dyn(quizId)?.type === "flash" && S.qs.some(x => x.dynamic_id === quizId)) return toast("La pregunta flash solo lleva una pregunta");
-      const o = [0, 1, 2, 3].map(i => $("qo" + i).value.trim()).filter(Boolean), t = $("qt").value.trim(); if (!t || o.length < 2) return toast("Pregunta y mínimo 2 opciones");
-      await q(sb.from("questions").insert({ dynamic_id: quizId, text: t, options: o, correct_index: +$("qc").value, points: +$("qp").value || 1, position: S.qs.length })); load();
-    }
-    const delQ = id => q(sb.from("questions").delete().eq("id", id)).then(load);
-    function aPeople() {
-      $("pane").innerHTML = `<div class="card"><div class="row"><input id="pn" placeholder="Nombre"><input id="py" type="number" min="0" placeholder="Años en la empresa" style="width:180px"><button class="b" onclick="addP()">Agregar</button></div>
-  <div class="row"><button class="b alt" onclick="downloadParticipantTemplate()">Descargar formato</button><button class="b alt" onclick="$('csvFile').click()">Cargar CSV</button><input id="csvFile" type="file" accept=".csv,text/csv" style="display:none" onchange="importParticipantsCsv(this)"></div>
-  <div class="mute">El archivo CSV debe tener las columnas Nombre y Años en la empresa. El multiplicador se calcula con la tabla multiplier_rules; también puedes editarlo.</div></div>
-  <div class="card"><table><tr><th>Nombre</th><th>Años</th><th>Multiplicador</th><th></th></tr>${S.people.map(p => `<tr><td>${esc(p.name)}</td><td>${p.years_at_company}</td><td><input type="number" step="0.5" min="0" value="${p.multiplier}" style="width:80px" onchange="q(sb.from('participants').update({multiplier:+this.value}).eq('id','${p.id}')).then(load)"></td><td><button class="b alt" onclick="delP('${p.id}')">Quitar</button></td></tr>`).join("")}</table></div>`;
-    }
-    async function addP() { const n = $("pn").value.trim(); if (!n) return; await q(sb.from("participants").insert({ name: n, years_at_company: +$("py").value || 0 })); load(); }
-    async function delP(id) { if (confirm("¿Quitar?")) { await q(sb.from("participants").delete().eq("id", id)); load(); } }
-    function downloadParticipantTemplate() {
-      const csv = "\uFEFFNombre,Años en la empresa\n";
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "participantes.csv";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    }
-    function parseCsv(text) {
-      text = text.replace(/^\uFEFF/, "");
-      const firstLine = text.split(/\r\n|\n|\r/, 1)[0] || "";
-      const commaCount = (firstLine.match(/,/g) || []).length;
-      const semicolonCount = (firstLine.match(/;/g) || []).length;
-      const delimiter = semicolonCount > commaCount ? ";" : ",";
-      const rows = [];
-      let row = [], field = "", quoted = false;
-      for (let i = 0; i < text.length; i++) {
-        const char = text[i];
-        if (char === '"') {
-          if (quoted && text[i + 1] === '"') { field += '"'; i++; }
-          else quoted = !quoted;
-        } else if (char === delimiter && !quoted) {
-          row.push(field.trim());
-          field = "";
-        } else if ((char === "\n" || char === "\r") && !quoted) {
-          if (char === "\r" && text[i + 1] === "\n") i++;
-          row.push(field.trim());
-          if (row.some(value => value !== "")) rows.push(row);
-          row = [];
-          field = "";
-        } else {
-          field += char;
-        }
-      }
-      row.push(field.trim());
-      if (row.some(value => value !== "")) rows.push(row);
-      return rows;
-    }
-    async function importParticipantsCsv(input) {
-      const file = input.files?.[0];
-      if (!file) return;
-      try {
-        const rows = parseCsv(await file.text());
-        if (rows.length < 2) return toast("El CSV no contiene participantes");
-        const normalizeHeader = value => String(value || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        const headers = rows[0].map(normalizeHeader);
-        const nameIndex = headers.findIndex(value => ["nombre", "name", "participante", "employee", "empleado"].includes(value));
-        const yearsIndex = headers.findIndex(value => ["anos", "anios", "anos en la empresa", "anios en la empresa", "years", "years at company", "years_at_company"].includes(value));
-        if (nameIndex < 0) return toast("No se encontró la columna Nombre");
-        if (yearsIndex < 0) return toast("No se encontró la columna Años en la empresa");
 
-        const existingNames = new Set(S.people.map(person => normalizeHeader(person.name)));
-        const seenNames = new Set();
-        const participants = [];
-        let skipped = 0;
-        rows.slice(1).forEach(row => {
-          const name = (row[nameIndex] || "").trim();
-          const yearsText = (row[yearsIndex] || "").trim();
-          const years = yearsText === "" ? 0 : Number(yearsText.replace(",", "."));
-          const key = normalizeHeader(name);
-          if (!name || !Number.isFinite(years) || years < 0 || existingNames.has(key) || seenNames.has(key)) {
-            skipped++;
-            return;
-          }
-          seenNames.add(key);
-          participants.push({ name, years_at_company: years });
-        });
-        if (!participants.length) return toast(skipped ? "No hay participantes nuevos para cargar" : "El CSV no contiene participantes");
-        await q(sb.from("participants").insert(participants).select());
-        await load();
-        toast(`${participants.length} participante${participants.length === 1 ? "" : "s"} cargado${participants.length === 1 ? "" : "s"}${skipped ? ` · ${skipped} omitido${skipped === 1 ? "" : "s"}` : ""}`);
-      } catch (error) {
-        toast(error.message || "No se pudo leer el CSV");
-      } finally {
-        input.value = "";
-      }
+// ---------- Ruleta ----------
+let wBusy = false;
+async function wheelSpin(did, redo) {
+  if (wBusy) return; wBusy = true;
+  try {
+    const d = dyn(did), g = S.gs, won = new Set(S.win.map(w => w.participant_id)); let n = S.win.filter(w => w.dynamic_id === did).length;
+    if (redo) {
+      const w = S.win.find(w => w.dynamic_id === did && w.participant_id === g.wheel_pick);
+      if (!w) return toast("No hay un giro que repetir");
+      await q(sb.from("winners").delete().eq("id", w.id)); won.delete(w.participant_id); n--;
     }
-// ---------- Premios ----------  
-    const byCode = (a, b) => String(a.code).localeCompare(String(b.code), undefined, { numeric: true });
+    if (n >= d.winner_count) return toast("Ya se completaron los ganadores de esta dinámica");
+    const pool = S.people.filter(p => !won.has(p.id)); if (!pool.length) return toast("Ya no quedan participantes en la ruleta");
+    const { p, prob } = weightedPick(pool);
+    await q(sb.from("winners").insert({ dynamic_id: did, participant_id: p.id, rank: n + 1, method: "wheel", detail: { multiplier: p.multiplier, probability: prob } }));
+    await setGS({ phase: "wheel", wheel_pick: p.id, wheel_seq: (g.wheel_seq || 0) + 1 });
+  } finally { wBusy = false; }
+}
+async function wheelEnd(did) { await q(sb.from("dynamics").update({ status: "finished" }).eq("id", did)); setGS({ phase: "winner" }); }
+function wheelPanel(d, ws) {
+  const g = S.gs, pool = wheelPool(), last = ws.find(w => w.participant_id === g.wheel_pick), full = ws.length >= d.winner_count;
+  const free = S.prizes.filter(p => p.is_grand && !p.claimed_by).length, mine = pid => S.prizes.find(p => p.is_grand && p.claimed_by === pid);
+  let picker = "";
+  if (g.phase === "grand") {
+    const got = mine(g.grand_winner), opts = (g.grand_options || []).map(id => S.prizes.find(p => p.id === id)).filter(Boolean);
+    picker = `<div class="card"><h3>🎯 ${esc(who(g.grand_winner))} está escogiendo su premio</h3>${got ? `<div class="win">Ganó: ${esc(got.name)}</div>` : `<div class="mute">Que elija uno de estos códigos:</div><div class="row">${opts.map(p => `<button class="b" style="font-size:1.8rem;padding:16px 26px" onclick="grandPick('${p.id}')">#${esc(p.code)}</button>`).join("")}</div>`}
+    <div class="row"><button class="b alt" onclick="setGS({phase:'wheel'})">Volver a la ruleta</button></div></div>`;
+  }
+  return picker + `<div class="card"><h3>🎡 Ruleta</h3>
+  <div class="mute">Sin QR: participan todos los registrados que aún no han ganado, ponderados por su multiplicador.</div>
+  ${last ? `<div class="win">Último: ${esc(who(last.participant_id))}</div>` : `<div class="mute">Todavía no hay giros en esta tanda.</div>`}
+  <div class="row"><button class="b alt" onclick="wheelSpin('${d.id}',true)" ${last ? "" : "disabled"}>Volver a girar</button><button class="b" onclick="wheelSpin('${d.id}')" ${full || !pool.length ? "disabled" : ""}>Girar y continuar</button><button class="b alt" onclick="wheelEnd('${d.id}')">Terminar</button></div>
+  <div class="mute"><b>Girar y continuar:</b> sale un participante, pasa a Ganadores y sale de la ruleta. <b>Volver a girar:</b> anula al último (regresa a la ruleta) y gira otra vez. <b>Terminar:</b> cierra la tanda; al lanzarla de nuevo siguen fuera los que ya ganaron.${full ? " Ya se completaron los ganadores: sube la cantidad en Dinámicas para seguir." : ""}</div></div>
+  <div class="card"><h3>Orden de salida (${ws.length})</h3><div class="mute">${free} premios mayores disponibles. Pulsa “Elegir premio” cuando el ganador pase al frente.</div>
+  <table>${ws.map((w, i) => { const pz = mine(w.participant_id); return `<tr><td class="gold">${i + 1}</td><td>${esc(who(w.participant_id))}</td><td>${pz ? `🎁 ${esc(pz.name)}` : `<button class="b alt" onclick="grandCall('${w.participant_id}')">Elegir premio</button>`}</td></tr>`; }).join("") || `<tr><td class="mute">Aún sin ganadores.</td></tr>`}</table></div>`;
+}
+async function grandCall(pid) {
+  const free = S.prizes.filter(p => p.is_grand && !p.claimed_by).map(p => p.id);
+  if (!free.length) return toast("No quedan premios mayores disponibles");
+  for (let i = free.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [free[i], free[j]] = [free[j], free[i]]; }
+  await setGS({ phase: "grand", grand_winner: pid, grand_options: free.slice(0, 5) });
+}
+async function grandPick(prizeId) {
+  const r = await q(sb.rpc("claim_grand", { p_prize: prizeId, p_participant: S.gs.grand_winner }));
+  if (!r.ok) toast(r.error === "already_claimed" ? "Esta persona ya tiene un premio" : "No se pudo registrar la elección");
+  load();
+}
+
+// ---------- Archivos CSV / Excel ----------
+function parseCsv(text) {
+  text = text.replace(/^\uFEFF/, "");
+  const first = text.split(/\r\n|\n|\r/, 1)[0] || "", d = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ";" : ",";
+  const rows = []; let row = [], f = "", inQ = false; const end = () => { row.push(f.trim()); f = ""; };
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') { if (inQ && text[i + 1] === '"') { f += '"'; i++; } else inQ = !inQ; }
+    else if (c === d && !inQ) end();
+    else if ((c === "\n" || c === "\r") && !inQ) { if (c === "\r" && text[i + 1] === "\n") i++; end(); if (row.some(Boolean)) rows.push(row); row = []; }
+    else f += c;
+  }
+  end(); if (row.some(Boolean)) rows.push(row);
+  return rows;
+}
+async function readRows(f) {
+  if (/\.xlsx?$/i.test(f.name)) { const wb = XLSX.read(await f.arrayBuffer()); return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: "" }).map(r => r.map(v => String(v).trim())).filter(r => r.some(Boolean)); }
+  return parseCsv(await f.text());
+}
+const download = (name, text) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF" + text], { type: "text/csv;charset=utf-8" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
+
+// =====================================================
+//  ADMIN
+// =====================================================
+let tab = "live", quizId, editQ = null, pq = "";
+const TABS = [["live", "En vivo"], ["dyn", "Dinámicas"], ["qs", "Preguntas"], ["people", "Participantes"], ["winners", "Ganadores"], ["prizes", "Premios"]];
+function admin() {
+  quizId ??= S.dyn.find(hasQs)?.id;
+  $("app").innerHTML = `<div class="wrap"><h2>Panel del organizador</h2>
+  <div class="row"><a class="b" href="${link("screen")}" target="_blank">Abrir pantalla grande</a><span class="mute">Proyecta esa pestaña. Los celulares entran escaneando el QR.</span></div>
+  <nav>${TABS.map(([k, l]) => `<button class="${k === tab ? "on" : ""}" onclick="tab='${k}';draw()">${l}</button>`).join("")}</nav><div id="pane"></div></div>`;
+  ({ live: aLive, dyn: aDyn, qs: aQs, people: aPeople, winners: aWinners, prizes: aPrizes })[tab]();
+}
+
+// ----- En vivo -----
+function aLive() {
+  const g = S.gs, d = dyn(g.dynamic_id);
+  if (!d || g.phase === "idle") { $("pane").innerHTML = `<div class="card mute">No hay dinámica activa. Lánzala desde la pestaña Dinámicas${g.phase === "prizes" ? " (ahora hay una categoría de premios abierta, en la pestaña Premios)" : ""}.</div>`; return; }
+  const joined = S.ent.filter(e => e.dynamic_id === d.id), ws = winnersOf(d.id); let body = "";
+  if (hasQs(d)) {
+    const ql = S.qs.filter(x => x.dynamic_id === d.id);
+    body = `<div class="card"><h3>Preguntas</h3>${ql.map((x, i) => `<div class="row"><button class="b ${g.question_id === x.id && g.phase === "question" ? "on" : "alt"}" onclick="setGS({question_id:'${x.id}',phase:'question'})">Lanzar</button> ${i + 1}. ${esc(x.text)} <span class="mute">${S.ans.filter(a => a.question_id === x.id).length} resp.</span></div>`).join("") || `<span class="mute">Sin preguntas.</span>`}
+    <div class="row"><button class="b" onclick="setGS({phase:'reveal'})">Mostrar respuesta</button><button class="b" onclick="${d.type === "flash" ? "flashWinners" : "quizWinner"}('${d.id}')">Declarar ganador</button></div></div>
+    <div class="card"><h3>${d.type === "flash" ? "⚡ Más rápidos" : "Puntajes"}</h3><table>${(d.type === "flash" ? fastest(d.id, g.question_id || ql[0]?.id).map(a => `<tr><td>${esc(who(a.participant_id))}</td><td>${(a.client_ms / 1000).toFixed(2)} s</td></tr>`) : scores(d.id).map(r => `<tr><td>${esc(who(r.id))}</td><td>${r.pts} pt</td></tr>`)).join("") || "<tr><td class='mute'>Sin respuestas</td></tr>"}</table></div>`;
+  } else if (d.type === "wheel") {
+    body = wheelPanel(d, ws);
+  } else {
+    const tot = joined.reduce((a, e) => a + Number(S.people.find(p => p.id === e.participant_id)?.multiplier || 1), 0);
+    body = `<div class="card"><div class="row"><button class="b" onclick="raffle('${d.id}')" ${ws.length ? "disabled" : ""}>Sortear</button></div>
+    <table>${joined.map(e => { const p = S.people.find(p => p.id === e.participant_id); return p ? `<tr><td>${esc(p.name)}</td><td>x${p.multiplier}</td><td class="mute">${(p.multiplier / tot * 100).toFixed(1)}%</td></tr>` : ""; }).join("")}</table></div>`;
+  }
+  $("pane").innerHTML = `<div class="card"><h3>${esc(d.name)}</h3><div class="mute">${d.type === "wheel" ? `${wheelPool().length} en la ruleta · ${ws.length}/${d.winner_count} ganadores` : `Fase: ${g.phase} · ${joined.length} se han unido`}</div>${ws.length ? `<div class="win">🏆 ${ws.length} ganadores</div>` : ""}
+  <div class="row">${d.type === "wheel" ? "" : `<button class="b alt" onclick="setGS({phase:'lobby'})">Volver al QR</button>`}<button class="b alt" onclick="setGS({phase:'idle',dynamic_id:null,question_id:null})">Cerrar dinámica</button></div></div>${body}`;
+}
+
+// ----- Dinámicas -----
+function aDyn() {
+  $("pane").innerHTML = `<div class="grid">${S.dyn.map(d => { const ws = winnersOf(d.id); return `<div class="card"><h3>${d.position}. ${esc(d.name)}</h3>
+    <div class="row"><input value="${esc(d.name)}" onchange="upd('${d.id}',{name:this.value})">
+    <select onchange="upd('${d.id}',{type:this.value})"><option value="quiz" ${d.type === "quiz" ? "selected" : ""}>Cuestionario</option><option value="flash" ${d.type === "flash" ? "selected" : ""}>⚡ Pregunta flash</option><option value="raffle" ${d.type === "raffle" ? "selected" : ""}>Sorteo</option><option value="wheel" ${d.type === "wheel" ? "selected" : ""}>🎡 Ruleta</option></select>
+    <input type="number" min="1" value="${d.winner_count}" style="width:80px" title="Ganadores" onchange="upd('${d.id}',{winner_count:+this.value})"></div>
+    <div class="mute">${ws.length} de ${d.winner_count} ganadores</div>
+    ${d.type === "wheel" ? `<div class="mute">🎡 Sin QR: usa a todos los participantes registrados.</div>` : `<div class="qr" id="qr-${d.id}"></div><div class="mute" style="word-break:break-all;font-size:.75rem">${link("play", d.id)}</div>`}
+    <div class="row"><button class="b" onclick="launch('${d.id}')">Lanzar</button>${ws.length ? `<button class="b alt" onclick="resetW('${d.id}')">Reiniciar</button>` : ""}</div>
+    ${ws.length ? `<div class="win">🏆 ${ws.length} ganadores</div>` : ""}</div>`; }).join("")}</div>`;
+  S.dyn.filter(d => d.type !== "wheel").forEach(d => qr($("qr-" + d.id), link("play", d.id), 140));
+}
+const upd = (id, patch) => q(sb.from("dynamics").update(patch).eq("id", id)).then(load);
+const launch = async id => { await q(sb.from("dynamics").update({ status: "active" }).eq("id", id)); tab = "live"; setGS({ dynamic_id: id, question_id: null, category_id: null, wheel_pick: null, grand_winner: null, grand_options: [], phase: dyn(id)?.type === "wheel" ? "wheel" : "lobby" }); };
+async function resetW(id) { if (confirm("¿Borrar ganadores de esta dinámica?")) { await q(sb.from("winners").delete().eq("dynamic_id", id)); upd(id, { status: "pending" }); } }
+
+// ----- Preguntas (con edición) -----
+function aQs() {
+  const qd = S.dyn.filter(hasQs);
+  if (!qd.length) { $("pane").innerHTML = `<div class="card mute">Ninguna dinámica es cuestionario o pregunta flash.</div>`; return; }
+  const ql = S.qs.filter(x => x.dynamic_id === quizId), e = S.qs.find(x => x.id === editQ) || {};
+  $("pane").innerHTML = `<select onchange="quizId=this.value;editQ=null;draw()">${qd.map(d => `<option value="${d.id}" ${d.id === quizId ? "selected" : ""}>${esc(d.name)}</option>`).join("")}</select>
+  <div class="card"><h3>${e.id ? "Editando pregunta" : "Nueva pregunta"}</h3><div class="row"><input id="qt" placeholder="Pregunta" value="${esc(e.text || "")}" style="flex:1 1 100%"></div>
+  <div class="row">${[0, 1, 2, 3].map(i => `<input id="qo${i}" placeholder="Opción ${i + 1}" value="${esc(e.options?.[i] || "")}">`).join("")}</div>
+  <div class="row"><select id="qc">${[0, 1, 2, 3].map(i => `<option value="${i}" ${e.correct_index === i ? "selected" : ""}>Opción correcta: ${i + 1}</option>`).join("")}</select><input id="qp" type="number" min="1" value="${e.points || 1}" style="width:80px" title="Puntos"><button class="b" onclick="addQ()">${e.id ? "Guardar cambios" : "Agregar"}</button>${e.id ? `<button class="b alt" onclick="editQ=null;draw()">Cancelar</button>` : ""}</div></div>
+  <div class="card">${ql.map((x, i) => `<div class="row">${i + 1}. ${esc(x.text)} <span class="mute">(${x.points} pt)</span><button class="b alt" onclick="editQ='${x.id}';draw();scrollTo(0,0)">Editar</button><button class="b alt" onclick="delQ('${x.id}')">Quitar</button></div>`).join("") || `<span class="mute">Sin preguntas.</span>`}</div>`;
+}
+async function addQ() {
+  if (dyn(quizId)?.type === "flash" && !editQ && S.qs.some(x => x.dynamic_id === quizId)) return toast("La pregunta flash solo lleva una pregunta");
+  const raw = [0, 1, 2, 3].map(i => $("qo" + i).value.trim()), keep = raw.map((v, i) => v ? i : -1).filter(i => i >= 0), o = keep.map(i => raw[i]), c = keep.indexOf(+$("qc").value), t = $("qt").value.trim();
+  if (!t || o.length < 2) return toast("Pregunta y mínimo 2 opciones");
+  if (c < 0) return toast("La opción correcta está vacía");
+  const row = { text: t, options: o, correct_index: c, points: +$("qp").value || 1 };
+  if (editQ) {
+    if (S.ans.some(a => a.question_id === editQ) && !confirm("Esta pregunta ya tiene respuestas y no se recalculan. ¿Guardar de todos modos?")) return;
+    await q(sb.from("questions").update(row).eq("id", editQ)); editQ = null;
+  } else await q(sb.from("questions").insert({ ...row, dynamic_id: quizId, position: S.qs.length }));
+  await load(); draw();
+}
+const delQ = id => q(sb.from("questions").delete().eq("id", id)).then(load);
+
+// ----- Participantes (con búsqueda) -----
+function filterPeople(v) {
+  pq = v; const k = norm(v); let n = 0;
+  document.querySelectorAll("#ptable tr[data-n]").forEach(tr => { const show = tr.dataset.n.includes(k); tr.style.display = show ? "" : "none"; if (show) n++; });
+  $("pcount").textContent = `${n} de ${S.people.length}`;
+}
+function aPeople() {
+  $("pane").innerHTML = `<div class="card"><div class="row"><input id="pn" placeholder="Nombre"><input id="py" type="number" min="0" placeholder="Años en la empresa" style="width:180px"><button class="b" onclick="addP()">Agregar</button></div>
+  <div class="row"><button class="b alt" onclick="download('participantes.csv','Nombre,Años en la empresa\\n')">Descargar formato</button><button class="b alt" onclick="$('pfile').click()">Cargar CSV o Excel</button><input id="pfile" type="file" accept=".csv,.xlsx,.xls" style="display:none" onchange="importPeople(this)"></div>
+  <div class="mute">Columnas: Nombre y Años en la empresa. El multiplicador se calcula con la tabla multiplier_rules; también puedes editarlo.</div></div>
+  <div class="card"><div class="row"><input id="ps" type="search" placeholder="Buscar participante…" value="${esc(pq)}" oninput="filterPeople(this.value)" style="flex:1"><span class="mute" id="pcount"></span></div>
+  <table id="ptable"><tr><th>Nombre</th><th>Años</th><th>Multiplicador</th><th></th></tr>${S.people.map(p => `<tr data-n="${esc(norm(p.name))}"><td>${esc(p.name)}</td><td>${p.years_at_company}</td><td><input type="number" step="0.5" min="0" value="${p.multiplier}" style="width:80px" onchange="q(sb.from('participants').update({multiplier:+this.value}).eq('id','${p.id}')).then(load)"></td><td><button class="b alt" onclick="delP('${p.id}')">Quitar</button></td></tr>`).join("")}</table></div>`;
+  filterPeople(pq);
+}
+async function addP() { const n = $("pn").value.trim(); if (!n) return; await q(sb.from("participants").insert({ name: n, years_at_company: +$("py").value || 0 })); load(); }
+async function delP(id) { if (confirm("¿Quitar participante?")) { await q(sb.from("participants").delete().eq("id", id)); load(); } }
+async function importPeople(input) {
+  const f = input.files?.[0]; if (!f) return;
+  try {
+    const rows = await readRows(f), h = rows[0].map(norm);
+    const ni = h.findIndex(v => ["nombre", "name", "participante", "employee", "empleado"].includes(v));
+    const yi = h.findIndex(v => ["anos", "anios", "anos en la empresa", "anios en la empresa", "years", "years at company", "years_at_company"].includes(v));
+    if (ni < 0) return toast("No se encontró la columna Nombre");
+    if (yi < 0) return toast("No se encontró la columna Años en la empresa");
+    const seen = new Set(S.people.map(p => norm(p.name))), add = []; let skipped = 0;
+    rows.slice(1).forEach(r => {
+      const name = (r[ni] || "").trim(), t = (r[yi] || "").trim(), years = t === "" ? 0 : Number(t.replace(",", ".")), k = norm(name);
+      if (!name || !Number.isFinite(years) || years < 0 || seen.has(k)) { skipped++; return; }
+      seen.add(k); add.push({ name, years_at_company: years });
+    });
+    if (!add.length) return toast(skipped ? "No hay participantes nuevos para cargar" : "El archivo no contiene participantes");
+    await q(sb.from("participants").insert(add)); await load();
+    toast(`${add.length} participantes cargados${skipped ? ` · ${skipped} omitidos` : ""}`);
+  } catch (e) { toast(e.message || "No se pudo leer el archivo"); } finally { input.value = ""; }
+}
+
+// ----- Ganadores -----
 function aWinners() {
   $("pane").innerHTML = `<div class="card"><h3>Ganadores (${S.win.length})</h3><div class="mute">Se guardan aquí al declarar cada dinámica. Debajo de cada nombre aparece el premio que eligió.</div></div>` +
     S.dyn.map(d => { const ws = winnersOf(d.id); return `<div class="card"><h3>${d.position}. ${esc(d.name)} · ${ws.length}/${d.winner_count}</h3>${ws.length ? `<div class="board">${cells(ws)}</div>` : `<div class="mute">Aún sin ganadores.</div>`}</div>`; }).join("");
 }
+
+// ----- Premios (con imágenes) -----
+const imgCell = p => `${p.image_url ? `<img class="thumb" src="${esc(p.image_url)}" alt="">` : ""}<label class="b alt" style="cursor:pointer">${p.image_url ? "Cambiar" : "Subir"}<input type="file" accept="image/*" style="display:none" onchange="uploadPrizeImage('${p.id}',this)"></label>${p.image_url ? ` <button class="b alt" onclick="clearPrizeImage('${p.id}')">Quitar</button>` : ""}`;
 function aPrizes() {
   const live = S.gs.phase === "prizes", done = S.prizes.filter(p => p.claimed_by).length;
-  $("pane").innerHTML = `<div class="card"><div class="row"><button class="b alt" onclick="downloadPrizeTemplate()">Descargar formato</button><button class="b alt" onclick="$('prizeFile').click()">Cargar CSV o Excel</button><input id="prizeFile" type="file" accept=".csv,.xlsx,.xls" style="display:none" onchange="importPrizes(this)">${live ? `<button class="b" onclick="setGS({phase:'idle',category_id:null})">Cerrar premios</button>` : ""}</div>
-  <div class="mute">Columnas: Categoría, Código, Premio. ${S.prizes.length} premios · ${done} elegidos.</div></div>
-  <div class="grid">${S.cats.map(c => { const ps = S.prizes.filter(p => p.category_id === c.id); return `<div class="card"><h3>${esc(c.name)}</h3><div class="mute">${ps.filter(p => !p.claimed_by).length} libres de ${ps.length}</div><div class="qr" id="pq-${c.id}"></div>
+  $("pane").innerHTML = `<div class="card"><div class="row"><button class="b alt" onclick="download('premios.csv','Categoría,Código,Premio,Premio mayor,Descripción\\n')">Descargar formato</button><button class="b alt" onclick="$('prizeFile').click()">Cargar CSV o Excel</button><input id="prizeFile" type="file" accept=".csv,.xlsx,.xls" style="display:none" onchange="importPrizes(this)">${live ? `<button class="b" onclick="setGS({phase:'idle',category_id:null})">Cerrar premios</button>` : ""}</div>
+  <div class="mute">Columnas: Categoría, Código, Premio (opcionales: Premio mayor = sí, Descripción). ${S.prizes.length} premios · ${done} elegidos · ${S.prizes.filter(p => p.is_grand && !p.claimed_by).length} premios mayores libres.</div></div>
+  <div class="grid">${S.cats.map(c => { const ps = S.prizes.filter(p => p.category_id === c.id && !p.is_grand); return `<div class="card"><h3>${esc(c.name)}</h3><div class="mute">${ps.filter(p => !p.claimed_by).length} libres de ${ps.length}</div><div class="qr" id="pq-${c.id}"></div>
     <div class="row"><button class="b ${live && S.gs.category_id === c.id ? "on" : ""}" onclick="setGS({phase:'prizes',category_id:'${c.id}',dynamic_id:null,question_id:null})">Lanzar</button><button class="b alt" onclick="delCat('${c.id}')">Quitar</button></div></div>`; }).join("") || `<div class="card mute">Carga un archivo para crear las categorías.</div>`}</div>
-  <div class="card"><table><tr><th>Categoría</th><th>Código</th><th>Premio</th><th>Elegido por</th></tr>
-  ${S.cats.flatMap(c => S.prizes.filter(p => p.category_id === c.id).sort(byCode).map(p => `<tr><td>${esc(c.name)}</td><td>${esc(p.code)}</td><td>${esc(p.name)}</td><td>${p.claimed_by ? esc(who(p.claimed_by)) : "<span class='mute'>—</span>"}</td></tr>`)).join("")}</table></div>`;
+  <div class="card" style="overflow-x:auto"><table><tr><th>Categoría</th><th>Código</th><th>Premio</th><th>Mayor</th><th>Descripción</th><th>Imagen</th><th>Elegido por</th></tr>
+  ${S.cats.flatMap(c => S.prizes.filter(p => p.category_id === c.id).sort(byCode).map(p => `<tr><td>${esc(c.name)}</td><td>${esc(p.code)}</td><td>${esc(p.name)}</td><td><input type="checkbox" ${p.is_grand ? "checked" : ""} onchange="updPrize('${p.id}',{is_grand:this.checked})"></td><td><input value="${esc(p.description || "")}" placeholder="Descripción" onchange="updPrize('${p.id}',{description:this.value})"></td><td>${imgCell(p)}</td><td>${p.claimed_by ? esc(who(p.claimed_by)) : "<span class='mute'>—</span>"}</td></tr>`)).join("")}</table></div>`;
   S.cats.forEach(c => qr($("pq-" + c.id), link("play", null, c.id), 120));
 }
 async function delCat(id) { if (confirm("¿Quitar la categoría y todos sus premios?")) { await q(sb.from("prize_categories").delete().eq("id", id)); load(); } }
-function downloadPrizeTemplate() {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\uFEFFCategoría,Código,Premio\n"], { type: "text/csv;charset=utf-8" }));
-  a.download = "premios.csv"; document.body.appendChild(a); a.click(); a.remove();
-}
 async function importPrizes(input) {
-  const file = input.files?.[0]; if (!file) return;
+  const f = input.files?.[0]; if (!f) return;
   try {
-    let rows;
-    if (/\.xlsx?$/i.test(file.name)) {
-      const wb = XLSX.read(await file.arrayBuffer());
-      rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: "" }).map(r => r.map(v => String(v).trim())).filter(r => r.some(Boolean));
-    } else rows = parseCsv(await file.text());
-    const norm = v => String(v || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const h = rows[0].map(norm), ci = h.findIndex(v => ["categoria", "category"].includes(v)), ki = h.findIndex(v => ["codigo", "code", "numero"].includes(v)), ni = h.findIndex(v => ["premio", "prize", "nombre"].includes(v));
+    const rows = await readRows(f), h = rows[0].map(norm);
+    const ci = h.findIndex(v => ["categoria", "category"].includes(v)), ki = h.findIndex(v => ["codigo", "code", "numero"].includes(v)), ni = h.findIndex(v => ["premio", "prize", "nombre"].includes(v)), gi = h.findIndex(v => ["premio mayor", "mayor", "grand"].includes(v)), di = h.findIndex(v => ["descripcion", "description"].includes(v));
     if (ci < 0 || ki < 0 || ni < 0) return toast("Faltan columnas: Categoría, Código, Premio");
-    const data = rows.slice(1).map(r => ({ cat: (r[ci] || "").trim(), code: (r[ki] || "").trim(), name: (r[ni] || "").trim() })).filter(r => r.cat && r.code && r.name);
+    const data = rows.slice(1).map(r => ({ cat: (r[ci] || "").trim(), code: (r[ki] || "").trim(), name: (r[ni] || "").trim(), grand: gi >= 0 && ["si", "s", "x", "1", "true", "yes"].includes(norm(r[gi])), desc: di >= 0 ? (r[di] || "").trim() : "" })).filter(r => r.cat && r.code && r.name);
     const cats = await q(sb.from("prize_categories").upsert([...new Set(data.map(r => r.cat))].map(name => ({ name })), { onConflict: "name" }).select());
     const id = Object.fromEntries(cats.map(c => [c.name, c.id])), seen = new Set(S.prizes.map(p => p.category_id + "|" + p.code));
-    const fresh = data.filter(r => { const k = id[r.cat] + "|" + r.code; if (seen.has(k)) return false; seen.add(k); return true; }).map(r => ({ category_id: id[r.cat], code: r.code, name: r.name }));
+    const fresh = data.filter(r => { const k = id[r.cat] + "|" + r.code; if (seen.has(k)) return false; seen.add(k); return true; }).map(r => ({ category_id: id[r.cat], code: r.code, name: r.name, is_grand: r.grand, description: r.desc || null }));
     if (!fresh.length) return toast("No hay premios nuevos para cargar");
     await q(sb.from("prizes").insert(fresh)); await load(); toast(`${fresh.length} premios cargados`);
   } catch (e) { toast(e.message || "No se pudo leer el archivo"); } finally { input.value = ""; }
 }
-function screenPrizes() {
-  const c = S.cats.find(c => c.id === S.gs.category_id); if (!c) return;
-  const ps = S.prizes.filter(p => p.category_id === c.id).sort(byCode);
-  $("app").innerHTML = `<div class="scr"><h1>${esc(c.name)}</h1><div class="qr" id="qr"></div><div class="big">Escanea y elige un número</div>
-  <div class="board">${ps.map(p => p.claimed_by ? `<div class="bw gold">#${esc(p.code)} ${esc(who(p.claimed_by))}<small>${esc(p.name)}</small></div>` : `<div class="bw">#${esc(p.code)}</div>`).join("")}</div></div>`;
-  qr($("qr"), link("play", null, c.id), 220);
+async function shrink(file, max = 800) {
+  const img = await createImageBitmap(file), k = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, "image/jpeg", 0.82));
 }
-function playPrize(me) {
-  const g = S.gs, c = S.cats.find(c => c.id === C), mine = S.prizes.find(p => p.claimed_by === me.id); let b;
-  if (mine) b = `<h2 class="gold">🎁 ${esc(mine.name)}</h2><p>Tu número: #${esc(mine.code)}. Muestra esta pantalla para recogerlo.</p>`;
-  else if (!S.win.some(w => w.participant_id === me.id)) b = `<p>Este QR es solo para ganadores. ¡Suerte en la siguiente dinámica!</p>`;
-  else if (!c || g.phase !== "prizes" || g.category_id !== C) b = `<h3>${esc(c?.name || "Premios")}</h3><p class="mute">Esta categoría aún no abre. Espera la indicación.</p>`;
-  else b = `<h3>${esc(c.name)}</h3><p>Elige un número:</p><div class="nums">${S.prizes.filter(p => p.category_id === C).sort(byCode).map(p => `<button class="opt" ${p.claimed_by ? "disabled" : ""} onclick="claim('${p.id}')">${esc(p.code)}</button>`).join("")}</div>`;
-  $("app").innerHTML = `<div class="ph"><div class="mute">Hola, ${esc(me.name)}</div>${b}</div>`;
+async function uploadPrizeImage(id, input) {
+  const f = input.files?.[0]; if (!f) return;
+  try {
+    const path = `${id}-${Date.now()}.jpg`;
+    const { error } = await sb.storage.from("prize-images").upload(path, await shrink(f), { contentType: "image/jpeg" });
+    if (error) throw error;
+    await q(sb.from("prizes").update({ image_url: sb.storage.from("prize-images").getPublicUrl(path).data.publicUrl }).eq("id", id));
+    await load(); toast("Imagen guardada");
+  } catch (e) { toast(e.message || "No se pudo subir la imagen"); } finally { input.value = ""; }
 }
-async function claim(id) {
-  const r = await q(sb.rpc("claim_prize", { p_prize: id, p_participant: localStorage.me }));
-  if (!r.ok) toast(r.error === "already_claimed" ? "Ya elegiste tu premio" : "Ese número ya no está disponible");
-  load();
-}
+const clearPrizeImage = id => q(sb.from("prizes").update({ image_url: null }).eq("id", id)).then(load);
+const updPrize = (id, patch) => q(sb.from("prizes").update(patch).eq("id", id)).then(load);
 
-    // =====================================================
-    //  PANTALLA GRANDE
-    // =====================================================
-    let spinning = false;
-    function screen() {
-      if (spinning) return;
-      if (S.gs.phase === "prizes") return screenPrizes();
-      const g = S.gs, d = dyn(g.dynamic_id), ph = g.phase, x = S.qs.find(x => x.id === g.question_id), ws = d ? winnersOf(d.id) : [];
-      let h = "";
-      if (!d || ph === "idle") {
-        h = `<h1>Cena de fin de año</h1><div class="big mute">${S.win.length} ganadores hasta ahora</div>
-<div class="row" style="justify-content:center;gap:2vw">${S.dyn.filter(z => winnersOf(z.id).length).map(z => `<div class="card"><div class="mute">${esc(z.name)}</div><div class="win">🏆 ${winnersOf(z.id).length} ganadores</div></div>`).join("")}</div>`;
-      } else if (ph === "lobby") {
-        h = `<h1>${esc(d.name)}</h1>${d.prize ? `<div class="big gold">${esc(d.prize)}</div>` : ""}<div class="qr" id="qr"></div>
+// =====================================================
+//  PANTALLA GRANDE
+// =====================================================
+let spinning = false;
+function screen() {
+  if (spinning) return;
+  if (S.gs.phase === "prizes") return screenPrizes();
+  if (S.gs.phase === "wheel") return screenWheel();
+  if (S.gs.phase === "grand") return screenGrand();
+  const g = S.gs, d = dyn(g.dynamic_id), ph = g.phase, x = S.qs.find(x => x.id === g.question_id), ws = d ? winnersOf(d.id) : [];
+  let h = "";
+  if (!d || ph === "idle") {
+    h = `<h1>Cena de fin de año</h1><div class="big mute">${S.win.length} ganadores hasta ahora</div>
+    <div class="row" style="justify-content:center;gap:2vw">${S.dyn.filter(z => winnersOf(z.id).length).map(z => `<div class="card"><div class="mute">${esc(z.name)}</div><div class="win">🏆 ${winnersOf(z.id).length} ganadores</div></div>`).join("")}</div>`;
+  } else if (ph === "lobby") {
+    h = `<h1>${d.type === "flash" ? "⚡ " : ""}${esc(d.name)}</h1>${d.prize ? `<div class="big gold">${esc(d.prize)}</div>` : ""}<div class="qr" id="qr"></div>
     <div class="big">Escanea para unirte</div><div class="mute" style="font-size:1.6rem">${S.ent.filter(e => e.dynamic_id === d.id).length} participantes dentro</div>`;
-      } else if (ph === "question" && x) {
-        const n = S.ans.filter(a => a.question_id === x.id).length, tot = S.ent.filter(e => e.dynamic_id === d.id).length;
-        h = `<div class="mute" style="font-size:1.5rem">${d.type === "flash" ? "⚡ " : ""}${esc(d.name)}</div><div class="big">${esc(x.text)}</div>
+  } else if (ph === "question" && x) {
+    const n = S.ans.filter(a => a.question_id === x.id).length, tot = S.ent.filter(e => e.dynamic_id === d.id).length;
+    h = `<div class="mute" style="font-size:1.5rem">${d.type === "flash" ? "⚡ " : ""}${esc(d.name)}</div><div class="big">${esc(x.text)}</div>
     <div class="opts">${x.options.map((o, i) => `<div class="opt"><span><b class="gold">${"ABCD"[i]}</b> ${esc(o)}</span></div>`).join("")}</div>
     <div class="mute" style="font-size:1.6rem">${n} de ${tot} han respondido</div>`;
-      } else if (ph === "reveal" && x) {
-        const c = x.options.map((_, i) => S.ans.filter(a => a.question_id === x.id && a.selected_index === i).length), mx = Math.max(1, ...c);
-        h = `<div class="big">${esc(x.text)}</div><div class="opts">${x.options.map((o, i) => `<div class="opt ${i === x.correct_index ? "ok" : ""}"><i style="width:${c[i] / mx * 100}%"></i><span><b class="gold">${"ABCD"[i]}</b> ${esc(o)} · ${c[i]}</span></div>`).join("")}</div>
+  } else if (ph === "reveal" && x) {
+    const c = x.options.map((_, i) => S.ans.filter(a => a.question_id === x.id && a.selected_index === i).length), mx = Math.max(1, ...c);
+    h = `<div class="big">${esc(x.text)}</div><div class="opts">${x.options.map((o, i) => `<div class="opt ${i === x.correct_index ? "ok" : ""}"><i style="width:${c[i] / mx * 100}%"></i><span><b class="gold">${"ABCD"[i]}</b> ${esc(o)} · ${c[i]}</span></div>`).join("")}</div>
     <div class="mute" style="font-size:1.5rem">${(d.type === "flash" ? fastest(d.id, x.id).slice(0, 5).map(a => `${esc(who(a.participant_id))} ${(a.client_ms / 1000).toFixed(2)} s`) : scores(d.id).slice(0, 3).map(r => `${esc(who(r.id))} ${r.pts} pt`)).join("  ·  ")}</div>`;
-      } else if (ph === "winner" && ws.length) {
-  if (d.type === "raffle" && prevPhase && prevPhase !== "winner") { spinAnim(d); return; }
-  h = boardHTML(d);
-} else h = `<h1>${esc(d?.name || "")}</h1>`;
-      $("app").innerHTML = `<div class="scr">${h}</div>`;
-      if (ph === "lobby") qr($("qr"), link("play", d.id), 320);
-    }
-   const cells = ws => ws.map((w, i) => { const pz = S.prizes.find(p => p.claimed_by === w.participant_id), t = w.detail?.ms != null ? ` · ${(w.detail.ms / 1000).toFixed(2)} s` : ""; return `<div class="bw"><b class="gold">${i + 1}</b> ${esc(who(w.participant_id))}${t}<small>${pz ? esc(pz.name) + " · #" + esc(pz.code) : "Sin elegir premio"}</small></div>`; }).join("");
+  } else if (ph === "winner" && ws.length) {
+    if (d.type === "raffle" && prevPhase && prevPhase !== "winner") { spinAnim(d); return; }
+    h = boardHTML(d);
+  } else h = `<h1>${esc(d?.name || "")}</h1>`;
+  $("app").innerHTML = `<div class="scr">${h}</div>`;
+  if (ph === "lobby") qr($("qr"), link("play", d.id), 320);
+}
+function screenPrizes() {
+  const c = S.cats.find(c => c.id === S.gs.category_id); if (!c) return;
+  const ps = S.prizes.filter(p => p.category_id === c.id && !p.is_grand).sort(byCode);
+  $("app").innerHTML = `<div class="scr"><h1>${esc(c.name)}</h1><div class="qr" id="qr"></div><div class="big">Escanea y elige un número</div>
+  <div class="board">${ps.map(p => p.claimed_by ? `<div class="bw gold">${p.image_url ? `<img class="thumb" src="${esc(p.image_url)}" alt="">` : ""}#${esc(p.code)} ${esc(who(p.claimed_by))}<small>${esc(p.name)}</small></div>` : `<div class="bw">#${esc(p.code)}</div>`).join("")}</div></div>`;
+  qr($("qr"), link("play", null, c.id), 220);
+}
+function screenGrand() {
+  const g = S.gs, pid = g.grand_winner, prize = S.prizes.find(p => p.is_grand && p.claimed_by === pid);
+  $("app").innerHTML = prize
+    ? `<div class="scr"><div class="mute" style="font-size:1.6rem">🎁 Premio mayor</div><h1 class="gold">${esc(who(pid))}</h1><div class="big">¡se ha ganado!</div>${prize.image_url ? `<img class="gimg" src="${esc(prize.image_url)}" alt="">` : ""}<div class="big gold">${esc(prize.name)}</div>${prize.description ? `<div class="mute" style="font-size:1.8rem;max-width:900px">${esc(prize.description)}</div>` : ""}</div>`
+    : `<div class="scr"><div class="mute" style="font-size:1.6rem">🎯 Premio mayor</div><h1 class="gold">${esc(who(pid))}</h1><div class="big">está escogiendo su premio…</div></div>`;
+}
+let wSeq = null;
+function screenWheel() {
+  const g = S.gs, d = dyn(g.dynamic_id); if (!d) return;
+  const ws = winnersOf(d.id), pick = S.people.find(p => p.id === g.wheel_pick && ws.some(w => w.participant_id === p.id));
+  const seq = g.wheel_seq || 0, animate = wSeq !== null && seq > wSeq && !!pick; wSeq = seq;
+  const pool = wheelPool(), list = (pick ? [...pool, pick] : pool).sort((a, b) => a.name.localeCompare(b.name)), total = list.reduce((a, p) => a + Number(p.multiplier), 0) || 1;
+  $("app").innerHTML = `<div class="scr"><div class="mute" style="font-size:1.6rem">🎡 ${esc(d.name)}</div>
+  <div class="wheelbox"><div class="pointer"></div><canvas id="wheel" width="800" height="800"></canvas></div>
+  <div class="big gold" id="wname">${animate ? "…" : pick ? "🏆 " + esc(pick.name) : list.length ? "¡A girar!" : "Ya no quedan participantes"}</div>
+  <div class="mute" style="font-size:1.4rem">${pool.length} en la ruleta · ${ws.length} de ${d.winner_count} ganadores</div></div>`;
+  const cv = $("wheel"), x = cv.getContext("2d"), R = 400, cols = ["#e3b23c", "#2c5a3c", "#a9c1b4", "#1a4136", "#c98f1f", "#3d7a5a"], mid = {}; let a = -Math.PI / 2;
+  list.forEach((p, i) => {
+    const sw = Number(p.multiplier) / total * 2 * Math.PI;
+    x.beginPath(); x.moveTo(R, R); x.arc(R, R, R - 6, a, a + sw); x.closePath(); x.fillStyle = cols[i % cols.length]; x.fill();
+    if (list.length < 80) { x.strokeStyle = "#12332b"; x.lineWidth = 2; x.stroke(); }
+    mid[p.id] = (a + sw / 2 + Math.PI / 2) * 180 / Math.PI; a += sw;
+  });
+  x.beginPath(); x.arc(R, R, 46, 0, 7); x.fillStyle = "#12332b"; x.fill();
+  const c = pick ? mid[pick.id] : 0;
+  if (animate) {
+    spinning = true; cv.style.transform = "rotate(0deg)"; void cv.offsetWidth;
+    cv.style.transition = "transform 6s cubic-bezier(.12,.6,.1,1)"; cv.style.transform = `rotate(${360 * 6 - c}deg)`;
+    setTimeout(() => { spinning = false; draw(); }, 6400);
+  } else if (pick) cv.style.transform = `rotate(${-c}deg)`;
+}
+const cells = ws => ws.map((w, i) => { const pz = S.prizes.find(p => p.claimed_by === w.participant_id), t = w.detail?.ms != null ? ` · ${(w.detail.ms / 1000).toFixed(2)} s` : ""; return `<div class="bw"><b class="gold">${i + 1}</b> ${esc(who(w.participant_id))}${t}<small>${pz ? esc(pz.name) + " · #" + esc(pz.code) : "Sin elegir premio"}</small></div>`; }).join("");
 const boardHTML = d => `<div class="big gold">${esc(d.name)}</div><div class="board">${cells(winnersOf(d.id))}</div>`;
 function board() {
   $("app").innerHTML = `<div class="wrap"><h1>Ganadores</h1>${S.dyn.map(d => { const ws = winnersOf(d.id); return ws.length ? `<div class="card"><h3>${esc(d.name)} · ${ws.length}</h3><div class="board">${cells(ws)}</div></div>` : ""; }).join("")}</div>`;
@@ -619,48 +473,59 @@ function spinAnim(d) {
   }, 100);
 }
 
-    // =====================================================
-    //  CELULAR (público)
-    // =====================================================
-    let shownQ, shownAt;
-    let joining = false;
-    function play() {
-      const me = S.people.find(p => p.id === localStorage.me);
-      if (!me) {
-        $("app").innerHTML = `<div class="ph"><h2>¡Bienvenido!</h2><p class="mute">Elige tu nombre para participar.</p>
+// =====================================================
+//  CELULAR (público)
+// =====================================================
+let joining = false, shownQ, shownAt;
+function play() {
+  const me = S.people.find(p => p.id === localStorage.me);
+  if (!me) {
+    $("app").innerHTML = `<div class="ph"><h2>¡Bienvenido!</h2><p class="mute">Elige tu nombre para participar.</p>
     <div class="row"><select id="who" style="flex:1"><option value="">Mi nombre…</option>${S.people.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select><button class="b" onclick="iAm()">Entrar</button></div>
     <div class="card"><b>¿No estás en la lista?</b><div class="row"><input id="rn" placeholder="Tu nombre" style="flex:1 1 100%"><input id="ry" type="number" min="0" placeholder="Años en la empresa" style="flex:1"><button class="b" onclick="register()">Registrarme</button></div></div></div>`;
-        return;
-      }
-      if (C) return playPrize(me);
-      const g = S.gs, d = dyn(D), x = S.qs.find(x => x.id === g.question_id), live = d && g.dynamic_id === D && g.phase !== "idle";
-      let b;
-      if (!d) b = `<p>Escanea el QR de la dinámica que aparece en la pantalla.</p>`;
-     else if (!live) { b = winnersOf(D).length ? `<h3>${esc(d.name)}</h3><p>Esta dinámica ya terminó. ¡Gracias por jugar!</p>` : `<h3>${esc(d.name)}</h3><p class="mute">Todavía no empieza. Espera tu turno.</p>`; }
-      else {
-        if (!S.ent.some(e => e.dynamic_id === D && e.participant_id === me.id) && !joining) { joining = true; q(sb.from("entries").upsert({ dynamic_id: D, participant_id: me.id })).then(() => { joining = false; load(); }); }
-        const ph = g.phase, a = x && S.ans.find(a => a.question_id === x.id && a.participant_id === me.id);
-        if (ph === "lobby") b = `<h3>${esc(d.name)}</h3><p>✅ Ya estás dentro. Mira la pantalla.</p>`;
-        else if (ph === "question" && x) {
-  if (shownQ !== x.id) { shownQ = x.id; shownAt = performance.now(); }
-  b = `<h3>${esc(x.text)}</h3>${x.options.map((o, i) => `<button class="opt ${a?.selected_index === i ? "sel" : ""}" onclick="answer('${x.id}',${i})" ${a ? "disabled" : ""}>${"ABCD"[i]}. ${esc(o)}</button>`).join("")}${a ? `<p class="mute">Respuesta enviada. Espera el resultado.</p>` : ""}`;
+    return;
+  }
+  if (C) return playPrize(me);
+  const g = S.gs, d = dyn(D), x = S.qs.find(x => x.id === g.question_id), live = d && g.dynamic_id === D && g.phase !== "idle";
+  let b;
+  if (!d) b = `<p>Escanea el QR de la dinámica que aparece en la pantalla.</p>`;
+  else if (!live) b = winnersOf(D).length ? `<h3>${esc(d.name)}</h3><p>Esta dinámica ya terminó. ¡Gracias por jugar!</p>` : `<h3>${esc(d.name)}</h3><p class="mute">Todavía no empieza. Espera tu turno.</p>`;
+  else {
+    if (!S.ent.some(e => e.dynamic_id === D && e.participant_id === me.id) && !joining) { joining = true; q(sb.from("entries").upsert({ dynamic_id: D, participant_id: me.id })).then(() => { joining = false; load(); }); }
+    const ph = g.phase, a = x && S.ans.find(a => a.question_id === x.id && a.participant_id === me.id);
+    if (ph === "lobby") b = `<h3>${esc(d.name)}</h3><p>✅ Ya estás dentro. Mira la pantalla.</p>`;
+    else if (ph === "question" && x) {
+      if (shownQ !== x.id) { shownQ = x.id; shownAt = performance.now(); }
+      b = `<h3>${esc(x.text)}</h3>${x.options.map((o, i) => `<button class="opt ${a?.selected_index === i ? "sel" : ""}" onclick="answer('${x.id}',${i})" ${a ? "disabled" : ""}>${"ABCD"[i]}. ${esc(o)}</button>`).join("")}${a ? `<p class="mute">Respuesta enviada. Espera el resultado.</p>` : ""}`;
+    }
+    else if (ph === "reveal" && x) b = a ? `<h2>${a.is_correct ? "✅ ¡Correcto!" : "❌ Esta vez no"}</h2>` : `<p class="mute">No respondiste a tiempo.</p>`;
+    else if (ph === "winner") { const mine = S.win.find(w => w.dynamic_id === D && w.participant_id === me.id); b = mine ? `<h2 class="gold">🏆 ¡Ganaste!</h2><p>Pasa a elegir tu premio cuando se abra una categoría.</p>` : `<p>Gracias por jugar. Esta vez no salió tu nombre, ¡sigue participando en las siguientes!</p>`; }
+    else b = `<p class="mute">Mira la pantalla…</p>`;
+  }
+  $("app").innerHTML = `<div class="ph"><div class="mute">Hola, ${esc(me.name)} · <a href="#" style="color:var(--mute)" onclick="localStorage.removeItem('me');draw();return false">no soy yo</a></div>${b}</div>`;
 }
-        else if (ph === "reveal" && x) b = a ? `<h2>${a.is_correct ? "✅ ¡Correcto!" : "❌ Esta vez no"}</h2>` : `<p class="mute">No respondiste a tiempo.</p>`;
-        else if (ph === "winner") { const mine = S.win.find(x => x.dynamic_id === D && x.participant_id === me.id); b = mine ? `<h2 class="gold">🏆 ¡Ganaste!</h2><p>Pasa a elegir tu premio cuando se abra una categoría.</p>` : `<p>Gracias por jugar. Esta vez no salió tu nombre, ¡sigue participando en las siguientes!</p>`; }
-        else b = `<p class="mute">Mira la pantalla…</p>`;
-      }
-      $("app").innerHTML = `<div class="ph"><div class="mute">Hola, ${esc(me.name)} · <a href="#" style="color:var(--mute)" onclick="localStorage.removeItem('me');draw();return false">no soy yo</a></div>${b}</div>`;
-    }
-    function iAm() { const v = $("who").value; if (v) { localStorage.me = v; draw(); } }
-    async function register() {
-      const n = $("rn").value.trim(); if (!n) return toast("Escribe tu nombre");
-      const r = await q(sb.from("participants").insert({ name: n, years_at_company: +$("ry").value || 0 }).select()); localStorage.me = r[0].id; load();
-    }
-   async function answer(qid, i) {
+function playPrize(me) {
+  const g = S.gs, c = S.cats.find(c => c.id === C), mine = S.prizes.find(p => p.claimed_by === me.id); let b;
+  if (mine) b = `${mine.image_url ? `<img class="pimg" src="${esc(mine.image_url)}" alt="">` : ""}<h2 class="gold">🎁 ${esc(mine.name)}</h2><p>Tu número: #${esc(mine.code)}. Muestra esta pantalla para recogerlo.</p>`;
+  else if (!S.win.some(w => w.participant_id === me.id)) b = `<p>Este QR es solo para ganadores. ¡Suerte en la siguiente dinámica!</p>`;
+  else if (!c || g.phase !== "prizes" || g.category_id !== C) b = `<h3>${esc(c?.name || "Premios")}</h3><p class="mute">Esta categoría aún no abre. Espera la indicación.</p>`;
+  else b = `<h3>${esc(c.name)}</h3><p>Elige un número:</p><div class="nums">${S.prizes.filter(p => p.category_id === C && !p.is_grand).sort(byCode).map(p => `<button class="opt" ${p.claimed_by ? "disabled" : ""} onclick="claim('${p.id}')">${esc(p.code)}</button>`).join("")}</div>`;
+  $("app").innerHTML = `<div class="ph"><div class="mute">Hola, ${esc(me.name)}</div>${b}</div>`;
+}
+async function claim(id) {
+  const r = await q(sb.rpc("claim_prize", { p_prize: id, p_participant: localStorage.me }));
+  if (!r.ok) toast(r.error === "already_claimed" ? "Ya elegiste tu premio" : "Ese número ya no está disponible");
+  load();
+}
+function iAm() { const v = $("who").value; if (v) { localStorage.me = v; draw(); } }
+async function register() {
+  const n = $("rn").value.trim(); if (!n) return toast("Escribe tu nombre");
+  const r = await q(sb.from("participants").insert({ name: n, years_at_company: +$("ry").value || 0 }).select()); localStorage.me = r[0].id; load();
+}
+async function answer(qid, i) {
   await q(sb.from("answers").upsert({ question_id: qid, participant_id: localStorage.me, selected_index: i, is_correct: false, client_ms: Math.round(performance.now() - shownAt) }, { onConflict: "question_id,participant_id", ignoreDuplicates: true })); load();
 }
-    start();
-  </script>
+start();
+</script>
 </body>
-
 </html>
