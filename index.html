@@ -520,9 +520,11 @@ function screenPrizes() {
 }
 function screenGrand() {
   const g = S.gs, pid = g.grand_winner, prize = S.prizes.find(p => p.is_grand && p.claimed_by === pid);
+  const opts = (g.grand_options || []).map(id => S.prizes.find(p => p.id === id)).filter(Boolean);
   $("app").innerHTML = prize
     ? `<div class="scr">${logo()}<div class="eyebrow">Premio mayor</div><h1>${esc(who(pid))}</h1><div class="big">¡se ha ganado!</div>${prize.image_url ? `<img class="gimg" src="${esc(prize.image_url)}" alt="">` : ""}<div class="big">${esc(prize.name)}</div>${prize.description ? `<div class="mute" style="font-size:1.8rem;max-width:900px">${esc(prize.description)}</div>` : ""}</div>`
-    : `<div class="scr">${logo()}<div class="eyebrow">Premio mayor</div><h1>${esc(who(pid))}</h1><div class="big">está escogiendo su premio…</div></div>`;
+    : `<div class="scr">${logo()}<div class="eyebrow">Premio mayor</div><h1>${esc(who(pid))}</h1><div class="big">está escogiendo su premio…</div>
+       <div class="row" style="gap:1.5vw;margin-top:1vh">${opts.map(p => `<button class="b mono" style="font-size:clamp(1.6rem,4vh,3.4rem);padding:1.4vh 2.4vw" onclick="grandPick('${p.id}')">#${esc(p.code)}</button>`).join("")}</div></div>`;
 }
 let wSeq = null;
 function screenWheel() {
