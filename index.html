@@ -118,12 +118,18 @@ async function load() {
   if (typing()) { dirty = true; return; }
   draw();
 }
-const typing = () => V === "admin" && /INPUT|SELECT/.test(document.activeElement?.tagName) && !["checkbox", "file"].includes(document.activeElement.type);
+const typing = () => (V === "admin" || V === "super") && /INPUT|SELECT/.test(document.activeElement?.tagName) && !["checkbox", "file"].includes(document.activeElement.type);
 document.addEventListener("focusout", () => setTimeout(() => { if (dirty && !typing()) { dirty = false; draw(); } }, 80));
 let t0; const soon = () => { clearTimeout(t0); t0 = setTimeout(load, 250); };
-function draw() { ({ admin, screen, play, board })[V]?.(); prevPhase = S.gs.phase; }
+function draw() { ({ admin, screen, play, board, super: superPanel })[V]?.(); prevPhase = S.gs.phase; }
 function start() {
   if (V === "admin" && sessionStorage.ok !== "1") { if (prompt("PIN de administrador") !== ADMIN_PIN) { document.body.innerHTML = "<p style='padding:20px'>Acceso restringido.</p>"; return; } sessionStorage.ok = "1"; }
+  if (V === "super") {
+    const k = sessionStorage.sk || prompt("Clave de super admin");
+    if (!k) { document.body.innerHTML = "<p style='padding:20px'>Acceso restringido.</p>"; return; }
+    sessionStorage.sk = k;
+    superLoad().then(draw).catch(() => { sessionStorage.removeItem("sk"); document.body.innerHTML = "<p style='padding:20px'>Clave incorrecta.</p>"; });
+  }
   load();
   if (sb) {
     sb.channel("all").on("postgres_changes", { event: "*", schema: "public" }, p => { if (V === "play" && ["answers", "entries"].includes(p.table)) return; soon(); }).subscribe();
@@ -213,16 +219,39 @@ function wheelPanel(d, ws) {
   <table>${ws.map((w, i) => { const pz = mine(w.participant_id); return `<tr><td class="gold">${i + 1}</td><td>${esc(who(w.participant_id))}</td><td>${pz ? `${esc(pz.name)}` : `<button class="b alt" onclick="grandCall('${w.participant_id}')">Elegir premio</button>`}</td></tr>`; }).join("") || `<tr><td class="mute">Aún sin ganadores.</td></tr>`}</table></div>`;
 }
 async function grandCall(pid) {
-  const free = S.prizes.filter(p => p.is_grand && !p.claimed_by).map(p => p.id);
-  if (!free.length) return toast("No quedan premios mayores disponibles");
-  for (let i = free.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [free[i], free[j]] = [free[j], free[i]]; }
-  await setGS({ phase: "grand", grand_winner: pid, grand_options: free.slice(0, 5) });
+  const r = await q(sb.rpc("grand_call", { p_participant: pid }));
+  if (!r.ok) return toast(r.error === "already_claimed" ? "Esta persona ya tiene un premio" : "No hay premios mayores disponibles para esta persona");
+  load();
 }
 async function grandPick(prizeId) {
   const r = await q(sb.rpc("claim_grand", { p_prize: prizeId, p_participant: S.gs.grand_winner }));
   if (!r.ok) toast(r.error === "already_claimed" ? "Esta persona ya tiene un premio" : "No se pudo registrar la elección");
   load();
 }
+
+// ---------- Super admin (?v=super) ----------
+let SUP = { ready: false, rules: [], log: [] }, supP = null, supQ = "";
+const MODES = { only: "Solo estos", force: "Siempre incluir", exclude: "Excluir" }, ACTS = { set_rule: "Regla", clear: "Reglas quitadas", call: "Llamado a elegir" };
+async function superLoad() { SUP = { ...(await q(sb.rpc("super_get", { p_key: sessionStorage.sk }))), ready: true }; }
+function supFilter(v) {
+  supQ = v; const k = norm(v);
+  $("spsel").innerHTML = `<option value="">Elegir participante…</option>` + S.people.filter(p => norm(p.name).includes(k)).map(p => `<option value="${p.id}" ${p.id === supP ? "selected" : ""}>${esc(p.name)}</option>`).join("");
+}
+function superPanel() {
+  if (!SUP.ready) return;
+  const mine = SUP.rules.filter(r => r.participant_id === supP), modeOf = id => mine.find(r => r.prize_id === id)?.mode || "", grand = S.prizes.filter(p => p.is_grand).sort(byCode);
+  const withRules = [...new Set(SUP.rules.map(r => r.participant_id))];
+  $("app").innerHTML = `<div class="wrap">${logo()}<h2>Super admin</h2><div class="mute">Solo tú ves esto. Define de qué premios mayores puede elegir cada ganador.</div>
+  <div class="card"><div class="row"><input id="spq" type="search" placeholder="Buscar participante…" value="${esc(supQ)}" oninput="supFilter(this.value)" style="flex:1"><select id="spsel" onchange="supP=this.value||null;draw()"></select></div></div>
+  ${supP ? `<div class="card"><h3>${esc(who(supP))}</h3><div class="mute">Sin reglas, ve 5 códigos al azar. <b>Solo estos:</b> sus 5 salen únicamente de los marcados. <b>Siempre incluir:</b> aparecen entre sus 5. <b>Excluir:</b> nunca aparecen.</div>
+    <table><tr><th>Código</th><th>Premio</th><th>Estado</th><th>Regla</th></tr>${grand.map(p => `<tr><td class="mono">${esc(p.code)}</td><td>${esc(p.name)}</td><td>${p.claimed_by ? "Entregado a " + esc(who(p.claimed_by)) : "Libre"}</td><td><select onchange="supSet('${p.id}',this.value)"><option value="">Sin regla</option>${Object.entries(MODES).map(([k, l]) => `<option value="${k}" ${modeOf(p.id) === k ? "selected" : ""}>${l}</option>`).join("")}</select></td></tr>`).join("") || `<tr><td class="mute">No hay premios mayores.</td></tr>`}</table>
+    <div class="row"><button class="b alt" onclick="supClear()">Quitar todas sus reglas</button></div></div>` : ""}
+  <div class="card"><h3>Personas con reglas (${withRules.length})</h3>${withRules.map(id => `<div class="row"><button class="b alt" onclick="supP='${id}';draw()">${esc(who(id))}</button><span class="mute">${SUP.rules.filter(r => r.participant_id === id).length} reglas</span></div>`).join("") || `<span class="mute">Ninguna.</span>`}</div>
+  <div class="card"><h3>Registro</h3><table><tr><th>Hora</th><th>Acción</th><th>Persona</th><th>Premio</th><th>Detalle</th></tr>${SUP.log.map(l => `<tr><td class="mono">${new Date(l.at).toLocaleTimeString("es-MX")}</td><td>${esc(ACTS[l.action] || l.action)}</td><td>${esc(who(l.participant_id))}</td><td>${esc(S.prizes.find(p => p.id === l.prize_id)?.name || "")}</td><td>${esc(MODES[l.mode] || l.mode || "")}</td></tr>`).join("") || `<tr><td class="mute">Sin movimientos.</td></tr>`}</table></div></div>`;
+  supFilter(supQ);
+}
+async function supSet(prize, mode) { await q(sb.rpc("super_set_rule", { p_key: sessionStorage.sk, p_participant: supP, p_prize: prize, p_mode: mode })); await superLoad(); draw(); }
+async function supClear() { if (confirm("¿Quitar todas las reglas de esta persona?")) { await q(sb.rpc("super_clear", { p_key: sessionStorage.sk, p_participant: supP })); await superLoad(); draw(); } }
 
 // ---------- Archivos CSV / Excel ----------
 function parseCsv(text) {
